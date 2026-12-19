@@ -106,11 +106,17 @@ stickiness. Their measured signatures (VPIP / PFR / 3-bet) are:
 | LAG reg | wider than GTO, applies pressure | 30 / 25 / 11 |
 | The Hunter | starts as a GTO reg, then exploits you | adapts |
 
-**The Hunter** tracks your frequencies spot by spot: fold to c-bets, fold to big turn bets,
-river bluffs, and so on.
-- Once it has enough samples (15 preflop, 12 postflop), it node-locks your observed tendency
-  into the solver and plays the best response.
-- Every exploit it finds is logged, so the leak report can show you what it took advantage of.
+**The Hunter** learns from the first decision in each spot type. On solved heads-up
+postflop decisions it compares your fold or bet with the solver's range frequency on
+that board and betting line. It adds the accumulated difference divided by `n + 20`
+to the current node's frequency, keeping the estimate between 0% and 100%.
+The extra 20 hands keep small samples close to the solver.
+
+- If the estimate moves by at least two percentage points, the Hunter locks that rate
+  into a fresh solve and plays the best response.
+- Preflop it shrinks your fold-to-3-bet rate toward 55% with the same 20-hand prior
+  and widens its 3-bets in proportion to the excess.
+- The leak report shows the sample count, raw rate, shrunk estimate and baseline for each exploit.
 
 ### The coach
 Every hero decision is graded, from Best through Correct, Inaccuracy, Mistake and Blunder.

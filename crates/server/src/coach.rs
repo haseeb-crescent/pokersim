@@ -15,6 +15,7 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 use std::time::Duration;
 use strategy::bots::decide::{estimated_range, estimated_range_preflop};
+use strategy::bots::hunter::HunterModel;
 use strategy::bots::profile::Profile;
 use strategy::bots::view::{PublicState, POS_NAMES};
 use strategy::coach::facts::*;
@@ -78,13 +79,13 @@ fn hand_str(h: [Card; 2]) -> String {
     format!("{}{}", card_to_string(h[0]), card_to_string(h[1]))
 }
 
-pub fn grade(res: &Resources, d: &HeroDecision, want_exploit: bool) -> Value {
+pub fn grade(res: &Resources, d: &HeroDecision, want_exploit: bool, hunter: Option<&HunterModel>) -> Value {
     if d.public.street == Street::Preflop {
         return grade_preflop(res, d);
     }
     let live = d.public.live_seats().len();
     if let (Some(hs), Some(ss), true) = (&d.hand_solve, &d.street_solve, live == 2) {
-        return match grade_postflop(res, d, hs, ss, want_exploit) {
+        return match grade_postflop(res, d, hs, ss, want_exploit, hunter) {
             Ok(v) => v,
             Err(e) => unsolved(d, &format!("the solver was unavailable for this spot ({e})")),
         };
@@ -396,7 +397,7 @@ fn postflop_spot(st: &PublicState, hero: usize, villain: usize, legal: &Legal) -
     )
 }
 
-fn grade_postflop(res: &Resources, d: &HeroDecision, hs: &Arc<HandSolve>, ss: &Arc<StreetSolve>, want_exploit: bool) -> Result<Value, String> {
+fn grade_postflop(res: &Resources, d: &HeroDecision, hs: &Arc<HandSolve>, ss: &Arc<StreetSolve>, want_exploit: bool, hunter: Option<&HunterModel>) -> Result<Value, String> {
     let st = &d.public;
     let legal = st.legal.as_ref().unwrap();
     let hero_player = hs.player_of(d.hero_seat).ok_or("hero not in solve")?;
@@ -442,6 +443,9 @@ fn grade_postflop(res: &Resources, d: &HeroDecision, hs: &Arc<HandSolve>, ss: &A
         notes.push(format!("{} is not in the flop tree; graded as the nearest size, {}", chosen.label(), used.label()));
     }
     let range_freq = view.range_frequencies();
+    if let Some(model) = hunter {
+        model.observe_postflop(st, d.hero_seat, d.act, &view, &range_freq);
+    }
     let top_freq = (0..mix.len()).max_by(|&a, &b| mix[a].partial_cmp(&mix[b]).unwrap()).unwrap();
     let (best, ev_loss) = match &evs {
         Some(e) => {

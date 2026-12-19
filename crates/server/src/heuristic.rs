@@ -458,7 +458,7 @@ mod tests {
         let legal = hand.legal().unwrap();
         assert!(legal.can_check, "the BB can check behind a limp");
 
-        let g = grade(&res, &decide(&hand, hole, Act::BetTo(500), lineup("fish")), false);
+        let g = grade(&res, &decide(&hand, hole, Act::BetTo(500), lineup("fish")), false, None);
         println!("hand 17 grade: {} | best {} | loss {} | options {} | {}", g["grade"], g["best"], g["ev_loss_bb"], g["actions"], g["heuristic"]);
         assert_eq!(g["kind"], "heuristic", "{g:#}");
         assert_ne!(g["grade"], "Blunder");
@@ -488,7 +488,7 @@ mod tests {
         for s in [3, 4, 5] {
             hand.apply(s, Act::Fold).unwrap();
         }
-        let g = grade(&res, &decide(&hand, hole, Act::Check, lineup("fish")), false);
+        let g = grade(&res, &decide(&hand, hole, Act::Check, lineup("fish")), false, None);
         assert_eq!(g["kind"], "heuristic");
         let loss = g["ev_loss_bb"].as_f64().unwrap();
         assert!(loss > 0.0, "checking AQo should lose some EV vs isolating");
@@ -506,7 +506,7 @@ mod tests {
         for s in [3, 4, 5] {
             hand.apply(s, Act::Fold).unwrap();
         }
-        let g = grade(&res, &decide(&hand, hole, Act::Call, lineup("gto")), false);
+        let g = grade(&res, &decide(&hand, hole, Act::Call, lineup("gto")), false, None);
         assert_eq!(g["kind"], "preflop_chart");
         assert_eq!(g["spot_key"], "PF|vs_open|BB");
     }

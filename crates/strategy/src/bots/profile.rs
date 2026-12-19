@@ -91,7 +91,7 @@ pub fn builtin() -> Vec<Profile> {
     let mut hunter = v[0].clone();
     hunter.id = "hunter".into();
     hunter.name = "The Hunter".into();
-    hunter.description = "Starts as a GTO reg, tracks your frequencies by spot and node-locks them into the solver to play a best response once it has enough data.".into();
+    hunter.description = "Starts as a GTO reg, learns how your play differs from the solver and adjusts more as evidence grows.".into();
     hunter.hunter = true;
     v.push(hunter);
     v

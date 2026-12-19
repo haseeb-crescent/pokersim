@@ -681,8 +681,10 @@ async fn run_table(app: App, cfg: SessionConfig, session_id: i64, mut rx: mpsc::
                         None => break 'session,
                     }
                 };
-                if let Some(k) = spot_key(&st, HERO) {
-                    hunter.observe(&k, act, legal.can_check);
+                if st.street == Street::Preflop {
+                    if let Some(k) = spot_key(&st, HERO) {
+                        hunter.observe_preflop(&k, act);
+                    }
                 }
                 let villain = {
                     let live = st.live_seats();
@@ -712,9 +714,10 @@ async fn run_table(app: App, cfg: SessionConfig, session_id: i64, mut rx: mpsc::
                 ctx.decisions += 1;
                 let app2 = app.clone();
                 let mode = ctl.coach.clone();
+                let observer = hunter.clone();
                 let task = tokio::spawn(async move {
                     let res = app2.res.clone();
-                    let mut g = tokio::task::spawn_blocking(move || grade(&res, &d, true)).await.ok()?;
+                    let mut g = tokio::task::spawn_blocking(move || grade(&res, &d, true, Some(&observer))).await.ok()?;
                     let explaining = app2.llm.is_some() && mode != "off";
                     g["explanation_status"] = json!(if explaining { "pending" } else { "none" });
                     app2.db.save_decision(g["hand_id"].as_i64().unwrap_or(0), g["index"].as_i64().unwrap_or(0), &g);

@@ -1,6 +1,5 @@
-//! The Hunter: tracks the hero's frequencies by spot type and, once a spot has enough samples,
-//! node-locks the hero's observed tendency into the solver and plays the best response.
-//! Where it lacks data it plays GTO.
+//! The Hunter learns deviations from each decision’s solver baseline and locks a shrunk
+//! estimate at the next hero node.
 //!
 //! Postflop spot types (heads-up, from the hero's point of view):
 //! - `fb:<street>:<ip|oop>:<small|big>` facing a bet (fold / call / raise), small <= 55% pot
@@ -19,8 +18,21 @@ use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-pub const MIN_SAMPLES_POSTFLOP: u32 = 12;
-pub const MIN_SAMPLES_PREFLOP: u32 = 15;
+pub const PRIOR_HANDS: u32 = 20;
+const FOLD_TO_3BET: f64 = 0.55;
+const MIN_LOCK_SHIFT: f64 = 0.02;
+
+/// Use the same range statistic when learning and when applying a lock.
+/// A node with no range weight provides no evidence.
+fn solver_rate(view: &NodeView, frequencies: &[f32], can_check: bool) -> Option<f64> {
+    if !frequencies.iter().any(|&f| f > 0.0) {
+        return None;
+    }
+    let action = if can_check { LineAction::Check } else { LineAction::Fold };
+    let i = view.actions.iter().position(|a| a.action == action)?;
+    let rate = f64::from(frequencies[i]).clamp(0.0, 1.0);
+    Some(if can_check { 1.0 - rate } else { rate })
+}
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct SpotCounts {
@@ -30,9 +42,20 @@ pub struct SpotCounts {
     pub raise: u32,
     pub check: u32,
     pub bet: u32,
+    /// Bet residual for options, fold residual when facing aggression.
+    pub residual_sum: f64,
 }
 
 impl SpotCounts {
+    pub fn shrunk(&self, baseline: f64) -> f64 {
+        (baseline + self.residual_sum / (f64::from(self.n) + f64::from(PRIOR_HANDS))).clamp(0.0, 1.0)
+    }
+
+    fn lock_target(&self, baseline: f64) -> Option<f64> {
+        let target = self.shrunk(baseline);
+        ((target - baseline).abs() + f64::EPSILON >= MIN_LOCK_SHIFT).then_some(target)
+    }
+
     pub fn fold_freq(&self) -> f32 {
         self.fold as f32 / self.n.max(1) as f32
     }
@@ -46,7 +69,8 @@ pub struct ExploitRecord {
     pub hand_no: u64,
     pub spot: String,
     pub observed: f32,
-    pub solver: f32,
+    pub solver: f64,
+    pub shrunk: f64,
     pub samples: u32,
     pub note: String,
 }
@@ -93,11 +117,27 @@ impl HunterModel {
         Self::default()
     }
 
-    /// Records what the hero did in a tracked spot.
-    pub fn observe(&self, key: &str, act: Act, can_check: bool) {
+    pub fn observe_preflop(&self, key: &str, act: Act) {
+        // vs-open is displayed as counts only and never used for widening.
+        self.observe(key, act, false, (key == "pf:vs3bet").then_some(FOLD_TO_3BET));
+    }
+
+    pub fn observe_postflop(&self, st: &PublicState, seat: usize, act: Act, view: &NodeView, frequencies: &[f32]) {
+        let Some(key) = spot_key(st, seat) else { return };
+        let can_check = st.legal.as_ref().unwrap().can_check;
+        if let Some(rate) = solver_rate(view, frequencies, can_check) {
+            self.observe(&key, act, can_check, Some(rate));
+        }
+    }
+
+    fn observe(&self, key: &str, act: Act, can_check: bool, baseline: Option<f64>) {
         let mut c = self.counts.lock().unwrap();
         let e = c.entry(key.to_string()).or_default();
         e.n += 1;
+        if let Some(rate) = baseline {
+            let taken = if can_check { matches!(act, Act::BetTo(_)) } else { act == Act::Fold };
+            e.residual_sum += f64::from(taken) - rate;
+        }
         match act {
             Act::Fold => e.fold += 1,
             Act::Check => e.check += 1,
@@ -116,13 +156,10 @@ impl HunterModel {
         self.counts.lock().unwrap().get(key).cloned()
     }
 
-    fn record(&self, spot: &str, observed: f32, solver: f32, samples: u32, note: String) {
+    fn record(&self, spot: &str, observed: f32, solver: f64, shrunk: f64, samples: u32, note: String) {
         let hand_no = *self.hand_no.lock().unwrap();
         let mut ex = self.exploits.lock().unwrap();
-        if ex.last().map(|e| e.hand_no == hand_no && e.spot == spot).unwrap_or(false) {
-            return;
-        }
-        ex.push(ExploitRecord { hand_no, spot: spot.to_string(), observed, solver, samples, note });
+        ex.push(ExploitRecord { hand_no, spot: spot.to_string(), observed, solver, shrunk, samples, note });
     }
 
     /// Preflop: if the hero folds to 3-bets much more than a balanced player (about 55% at
@@ -137,12 +174,8 @@ impl HunterModel {
             return None;
         }
         let c = self.counts("pf:vs3bet")?;
-        if c.n < MIN_SAMPLES_PREFLOP {
-            return None;
-        }
-        let f = c.fold_freq();
-        let baseline = 0.55;
-        if f <= baseline + 0.05 {
+        let f = c.shrunk(FOLD_TO_3BET);
+        if f <= FOLD_TO_3BET {
             return None;
         }
         let mut sorted: Vec<f64> = strength.to_vec();
@@ -151,20 +184,21 @@ impl HunterModel {
         if !weakish {
             return None;
         }
-        let boost = 1.0 + 4.0 * (f - baseline) as f64;
+        let boost = 1.0 + 4.0 * (f - FOLD_TO_3BET);
         let fold_i = choices.iter().position(|c| c.0 == PfChoice::Fold)?;
         let raise_i = choices.iter().position(|c| matches!(c.0, PfChoice::Raise(_)))?;
         let extra = (choices[raise_i].1 * (boost - 1.0) + 0.05 * (boost - 1.0)).min(choices[fold_i].1);
+        if extra <= 0.0 {
+            return None;
+        }
         choices[fold_i].1 -= extra;
         choices[raise_i].1 += extra;
-        let note = format!("you fold to 3-bets {:.0}% (n={}), so it 3-bets wider vs your opens", 100.0 * f, c.n);
-        self.record("pf:vs3bet", f, baseline, c.n, note.clone());
+        let note = format!("3-bets wider vs your opens (estimated fold rate {:.1}%)", 100.0 * f);
+        self.record("pf:vs3bet", c.fold_freq(), FOLD_TO_3BET, f, c.n, note.clone());
         Some(note)
     }
 
-    /// Postflop: builds a solve with the hero's observed tendencies locked at the hero's next
-    /// decision on this street (after each Hunter action that has enough data), and returns it
-    /// with a note. None when there is not enough data, in which case the Hunter plays GTO.
+    /// Only pay for a fresh solve if at least one hero response moves by two points.
     pub fn locked_spot(&self, _hs: &HandSolve, st: &PublicState, seat: usize, hero: usize, choice: &SpotChoice, max_wait: Duration) -> Option<(Arc<Spot>, String)> {
         let live = st.live_seats();
         if live.len() != 2 || !live.contains(&hero) {
@@ -185,41 +219,31 @@ impl HunterModel {
             if next.terminal || next.chance {
                 continue;
             }
-            if a.action.is_aggressive() {
-                let bet = a.action.amount().unwrap_or(0) - here.committed[here.player];
-                let pot_before = (here.pot as f64).max(1.0);
-                let size = if bet as f64 / pot_before <= 0.55 { "small" } else { "big" };
-                let key = format!("fb:{street}:{pos}:{size}");
-                if let Some(c) = self.counts(&key) {
-                    if c.n >= MIN_SAMPLES_POSTFLOP {
-                        let fi = next.actions.iter().position(|x| x.action == LineAction::Fold);
-                        let solver_fold = fi.map(|i| next.range_frequencies()[i]).unwrap_or(0.0);
-                        if (c.fold_freq() - solver_fold).abs() >= 0.06 {
-                            if let Some(l) = lock_fold_frequency(&next, &line, c.fold_freq()) {
-                                locks.push(l);
-                                let n = format!("you fold {:.0}% facing {size} {street} bets (n={}) vs solver {:.0}%", 100.0 * c.fold_freq(), c.n, 100.0 * solver_fold);
-                                self.record(&key, c.fold_freq(), solver_fold, c.n, n.clone());
-                                notes.push(n);
-                            }
-                        }
-                    }
-                }
-            } else if a.action == LineAction::Check {
-                let key = format!("opt:{street}:{pos}");
-                if let Some(c) = self.counts(&key) {
-                    if c.n >= MIN_SAMPLES_POSTFLOP && next.actions.iter().any(|x| x.action == LineAction::Check) {
-                        let ki = next.actions.iter().position(|x| x.action == LineAction::Check).unwrap();
-                        let solver_bet = 1.0 - next.range_frequencies()[ki];
-                        if (c.bet_freq() - solver_bet).abs() >= 0.08 {
-                            if let Some(l) = lock_bet_frequency(&next, &line, c.bet_freq()) {
-                                locks.push(l);
-                                let n = format!("when checked to on the {street} you bet {:.0}% (n={}) vs solver {:.0}%", 100.0 * c.bet_freq(), c.n, 100.0 * solver_bet);
-                                self.record(&key, c.bet_freq(), solver_bet, c.n, n.clone());
-                                notes.push(n);
-                            }
-                        }
-                    }
-                }
+            let can_check = a.action == LineAction::Check;
+            let key = if a.action.is_aggressive() {
+                // Match spot_key even on raises: use the amount left to call.
+                let bet = next.committed[here.player] - next.committed[next.player];
+                let pot_before = next.pot - bet;
+                let size = if bet as f64 / pot_before.max(1) as f64 <= 0.55 { "small" } else { "big" };
+                format!("fb:{street}:{pos}:{size}")
+            } else if can_check {
+                format!("opt:{street}:{pos}")
+            } else {
+                continue;
+            };
+            let Some(c) = self.counts(&key) else { continue };
+            let Some(rate) = solver_rate(&next, &next.range_frequencies(), can_check) else { continue };
+            let Some(target) = c.lock_target(rate) else { continue };
+            let (lock, raw, action) = if can_check {
+                (lock_bet_frequency(&next, &line, target as f32), c.bet_freq(), "bet")
+            } else {
+                (lock_fold_frequency(&next, &line, target as f32), c.fold_freq(), "fold")
+            };
+            if let Some(lock) = lock {
+                locks.push(lock);
+                let note = format!("after {} on the {street}, locks your {action} rate at {:.1}%", a.label, 100.0 * target);
+                self.record(&key, raw, rate, target, c.n, note.clone());
+                notes.push(note);
             }
         }
         if locks.is_empty() {
@@ -235,5 +259,49 @@ impl HunterModel {
         let spot = Spot::start(spec, Arc::new(SolveCache::disabled()), targets);
         spot.wait_quality(targets.target_pct, Duration::from_secs_f64(targets.max_secs + 2.0));
         Some((spot, format!("node-locked: {}", notes.join("; "))))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn centers_each_decision_before_pooling() {
+        let model = HunterModel::new();
+        model.observe("fb", Act::Fold, false, Some(0.8));
+        model.observe("fb", Act::Call, false, Some(0.2));
+        let c = model.counts("fb").unwrap();
+        assert_eq!(c.fold_freq(), 0.5);
+        assert!((c.shrunk(0.1) - 0.1).abs() < 1e-12);
+        assert_eq!(c.lock_target(0.1), None);
+        model.observe("opt", Act::BetTo(500), true, Some(0.2));
+        model.observe("opt", Act::Check, true, Some(0.1));
+        let bets = model.counts("opt").unwrap();
+        assert!((bets.shrunk(0.6) - (0.6 + 0.7 / 22.0)).abs() < 1e-12);
+    }
+
+    #[test]
+    fn locks_from_first_sample_and_checks_shift_after_clamping() {
+        let mut c = SpotCounts::default();
+        assert_eq!(c.shrunk(0.4), 0.4);
+        c.n = 1;
+        c.residual_sum = 0.6;
+        assert_eq!(c.lock_target(0.4), Some(0.4 + 0.6 / 21.0));
+        assert_eq!(c.shrunk(0.99), 1.0);
+        assert_eq!(c.lock_target(0.99), None);
+        c.residual_sum = -0.42;
+        assert_eq!(c.lock_target(0.02), Some(0.0));
+        assert_eq!(c.shrunk(0.01), 0.0);
+        c.residual_sum = -0.419;
+        assert_eq!(c.lock_target(0.4), None);
+    }
+
+    #[test]
+    fn preflop_uses_twenty_hands_at_fifty_five_percent() {
+        let model = HunterModel::new();
+        model.observe_preflop("pf:vs3bet", Act::Fold);
+        let c = model.counts("pf:vs3bet").unwrap();
+        assert!((c.shrunk(FOLD_TO_3BET) - 12.0 / 21.0).abs() < 1e-12);
     }
 }
