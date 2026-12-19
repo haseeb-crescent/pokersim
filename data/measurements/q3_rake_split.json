@@ -1,0 +1,333 @@
+{
+  "allins": [
+    {
+      "average_pot_bb": 203.7687038839248,
+      "players": 2,
+      "rake_bb_per_hand": 0.0027155675169907817,
+      "share_of_hands_pct": 0.09051891723302595
+    },
+    {
+      "average_pot_bb": 301.50404932933935,
+      "players": 3,
+      "rake_bb_per_hand": 6.089377718476015e-6,
+      "share_of_hands_pct": 0.00020297925728253376
+    }
+  ],
+  "alternative_with_question1_rake_shares": {
+    "b_expected_postflop_rake": 0.35849121727408684,
+    "c_formula_shortfall": -0.10091911644647522,
+    "rake_share_pct_of_pot": {
+      "FourBet": 6.014968746088958,
+      "Limped": 13.821422276768928,
+      "Single": 11.91165559336868,
+      "ThreeBet": 9.119665334409145
+    },
+    "spots": {
+      "FourBet": 12,
+      "Limped": 12,
+      "Single": 32,
+      "ThreeBet": 24
+    }
+  },
+  "calibration_solves_missing": [],
+  "calibration_spots": [
+    {
+      "flops_solved": 16,
+      "formula_pays_out_pct_of_pot": 86.45361762162838,
+      "max": 13.68029711605393,
+      "min": 10.276067803647404,
+      "pot_bb": 5.5,
+      "pot_type": "Single",
+      "preflop": "F-F-F-R-F-C",
+      "rake_share_pct_of_pot": 11.80023209649757,
+      "share_of_hands_pct": 5.2460564470745545,
+      "solver_pays_out_pct_of_pot": 88.19976790350243,
+      "spot": "SRP BTN vs BB",
+      "standard_error": 0.27261934880708383,
+      "worst_exploitability_pct": 0.4945182204246521
+    },
+    {
+      "flops_solved": 16,
+      "formula_pays_out_pct_of_pot": 89.65099535715632,
+      "max": 13.336058817848462,
+      "min": 10.0889784269947,
+      "pot_bb": 5.5,
+      "pot_type": "Single",
+      "preflop": "F-F-R-F-F-C",
+      "rake_share_pct_of_pot": 11.658752673538562,
+      "share_of_hands_pct": 3.6323235632290785,
+      "solver_pays_out_pct_of_pot": 88.34124732646144,
+      "spot": "SRP CO vs BB",
+      "standard_error": 0.24346463495109344,
+      "worst_exploitability_pct": 0.49237027764320374
+    },
+    {
+      "flops_solved": 16,
+      "formula_pays_out_pct_of_pot": 94.23827515147751,
+      "max": 12.595204039435782,
+      "min": 9.825887438843461,
+      "pot_bb": 5.5,
+      "pot_type": "Single",
+      "preflop": "R-F-F-F-F-C",
+      "rake_share_pct_of_pot": 11.523016405648455,
+      "share_of_hands_pct": 2.395688662434816,
+      "solver_pays_out_pct_of_pot": 88.47698359435154,
+      "spot": "SRP UTG vs BB",
+      "standard_error": 0.2056525090780735,
+      "worst_exploitability_pct": 0.4902746081352234
+    },
+    {
+      "flops_solved": 16,
+      "formula_pays_out_pct_of_pot": 88.254555977252,
+      "max": 14.266473649010358,
+      "min": 9.642356061731084,
+      "pot_bb": 6.0,
+      "pot_type": "Single",
+      "preflop": "F-F-F-F-R-C",
+      "rake_share_pct_of_pot": 12.32198106184364,
+      "share_of_hands_pct": 0.9985390536217896,
+      "solver_pays_out_pct_of_pot": 87.67801893815637,
+      "spot": "SRP SB vs BB",
+      "standard_error": 0.31542367674810784,
+      "worst_exploitability_pct": 0.498340904712677
+    },
+    {
+      "flops_solved": 16,
+      "formula_pays_out_pct_of_pot": 93.33305097135504,
+      "max": 13.816263546080043,
+      "min": 9.803922706491308,
+      "pot_bb": 6.5,
+      "pot_type": "Single",
+      "preflop": "F-F-R-C-F-F",
+      "rake_share_pct_of_pot": 12.35761600857457,
+      "share_of_hands_pct": 0.60012333484614,
+      "solver_pays_out_pct_of_pot": 87.64238399142543,
+      "spot": "SRP CO vs BTN",
+      "standard_error": 0.292890320724088,
+      "worst_exploitability_pct": 0.4998548626899719
+    },
+    {
+      "flops_solved": 16,
+      "formula_pays_out_pct_of_pot": 91.58213287890374,
+      "max": 11.125647874217758,
+      "min": 8.764439491261356,
+      "pot_bb": 16.5,
+      "pot_type": "ThreeBet",
+      "preflop": "F-F-R-R-F-F-C",
+      "rake_share_pct_of_pot": 9.691082312042093,
+      "share_of_hands_pct": 0.9197551416189651,
+      "solver_pays_out_pct_of_pot": 90.3089176879579,
+      "spot": "3BP BTN vs CO",
+      "standard_error": 0.14574621865597973,
+      "worst_exploitability_pct": 0.4908849596977234
+    },
+    {
+      "flops_solved": 16,
+      "formula_pays_out_pct_of_pot": 92.39294805638677,
+      "max": 9.847734947512986,
+      "min": 8.155595552002993,
+      "pot_bb": 22.5,
+      "pot_type": "ThreeBet",
+      "preflop": "F-F-F-R-F-R-C",
+      "rake_share_pct_of_pot": 9.0071363386856,
+      "share_of_hands_pct": 0.9550466373618234,
+      "solver_pays_out_pct_of_pot": 90.9928636613144,
+      "spot": "3BP BB vs BTN",
+      "standard_error": 0.11313681737192569,
+      "worst_exploitability_pct": 0.4982154965400696
+    },
+    {
+      "flops_solved": 16,
+      "formula_pays_out_pct_of_pot": 90.97762350783732,
+      "max": 10.037194571876217,
+      "min": 8.492266132677829,
+      "pot_bb": 21.0,
+      "pot_type": "ThreeBet",
+      "preflop": "F-F-F-R-R-F-C",
+      "rake_share_pct_of_pot": 9.29786874841742,
+      "share_of_hands_pct": 1.3111597250942602,
+      "solver_pays_out_pct_of_pot": 90.70213125158257,
+      "spot": "3BP SB vs BTN",
+      "standard_error": 0.09960372933335614,
+      "worst_exploitability_pct": 0.4997422695159912
+    },
+    {
+      "flops_solved": 16,
+      "formula_pays_out_pct_of_pot": 97.24185820361224,
+      "max": 7.077112817954811,
+      "min": 5.847787340541666,
+      "pot_bb": 39.0,
+      "pot_type": "FourBet",
+      "preflop": "F-F-R-R-F-F-R-C",
+      "rake_share_pct_of_pot": 6.706009279160141,
+      "share_of_hands_pct": 0.11527334585142543,
+      "solver_pays_out_pct_of_pot": 93.29399072083986,
+      "spot": "4BP CO vs BTN",
+      "standard_error": 0.09225201783470616,
+      "worst_exploitability_pct": 0.4965735971927643
+    },
+    {
+      "flops_solved": 16,
+      "formula_pays_out_pct_of_pot": 86.2365699091556,
+      "max": 15.583881863704763,
+      "min": 11.612553290254235,
+      "pot_bb": 2.0,
+      "pot_type": "Limped",
+      "preflop": "F-F-F-F-C-K",
+      "rake_share_pct_of_pot": 13.363743115187892,
+      "share_of_hands_pct": 10.069095806551301,
+      "solver_pays_out_pct_of_pot": 86.63625688481211,
+      "spot": "Limped SB vs BB",
+      "standard_error": 0.267533265334808,
+      "worst_exploitability_pct": 0.49983301758766174
+    }
+  ],
+  "flop_pots": [
+    {
+      "average_pot_bb": 43.67534289783529,
+      "b_expected_rake_bb_per_hand": 0.02749851154343828,
+      "c_unreturned_bb_per_hand": -0.016232280394470607,
+      "formula_pays_out_pct_of_pot": 97.25252581374106,
+      "lines": 303,
+      "players": 2,
+      "pot_type": "FourBet",
+      "rake_share_pct_of_pot": 6.706009279160141,
+      "share_of_hands_pct": 0.9388770285525511,
+      "total_shortfall_bb_per_hand": 0.011266231148967671
+    },
+    {
+      "average_pot_bb": 58.87754006226016,
+      "b_expected_rake_bb_per_hand": 0.00006485713441611406,
+      "c_unreturned_bb_per_hand": 0.00004251837181691608,
+      "formula_pays_out_pct_of_pot": 88.89773426415344,
+      "lines": 126,
+      "players": 3,
+      "pot_type": "FourBet",
+      "rake_share_pct_of_pot": 6.706009279160141,
+      "share_of_hands_pct": 0.0016426458834538458,
+      "total_shortfall_bb_per_hand": 0.00010737550623303014
+    },
+    {
+      "average_pot_bb": 2.0,
+      "b_expected_rake_bb_per_hand": 0.026912161952193446,
+      "c_unreturned_bb_per_hand": 0.0008048972901032325,
+      "formula_pays_out_pct_of_pot": 86.23656990915559,
+      "lines": 1,
+      "players": 2,
+      "pot_type": "Limped",
+      "rake_share_pct_of_pot": 13.363743115187892,
+      "share_of_hands_pct": 10.069095806551301,
+      "total_shortfall_bb_per_hand": 0.027717059242296678
+    },
+    {
+      "average_pot_bb": 5.8218457175910885,
+      "b_expected_rake_bb_per_hand": 0.13161741412622985,
+      "c_unreturned_bb_per_hand": -0.02620624307378769,
+      "formula_pays_out_pct_of_pot": 90.56243554900928,
+      "lines": 16,
+      "players": 2,
+      "pot_type": "Single",
+      "rake_share_pct_of_pot": 11.783834827819732,
+      "share_of_hands_pct": 19.185186059550464,
+      "total_shortfall_bb_per_hand": 0.10541117105244215
+    },
+    {
+      "average_pot_bb": 7.887898351938992,
+      "b_expected_rake_bb_per_hand": 0.006951441071834867,
+      "c_unreturned_bb_per_hand": -0.005699062756344431,
+      "formula_pays_out_pct_of_pot": 97.87701297339963,
+      "lines": 20,
+      "players": 3,
+      "pot_type": "Single",
+      "rake_share_pct_of_pot": 11.783834827819732,
+      "share_of_hands_pct": 0.7478713455929069,
+      "total_shortfall_bb_per_hand": 0.0012523783154904365
+    },
+    {
+      "average_pot_bb": 20.16626291663898,
+      "b_expected_rake_bb_per_hand": 0.16856851863069047,
+      "c_unreturned_bb_per_hand": -0.056608995899791806,
+      "formula_pays_out_pct_of_pot": 93.82745599466493,
+      "lines": 86,
+      "players": 2,
+      "pot_type": "ThreeBet",
+      "rake_share_pct_of_pot": 9.293506919129833,
+      "share_of_hands_pct": 8.994383867219486,
+      "total_shortfall_bb_per_hand": 0.11195952273089865
+    },
+    {
+      "average_pot_bb": 38.78010491112506,
+      "b_expected_rake_bb_per_hand": 0.0004556197817739927,
+      "c_unreturned_bb_per_hand": -0.0005972569504909737,
+      "formula_pays_out_pct_of_pot": 102.88904490132558,
+      "lines": 35,
+      "players": 3,
+      "pot_type": "ThreeBet",
+      "rake_share_pct_of_pot": 9.293506919129833,
+      "share_of_hands_pct": 0.012641947005676156,
+      "total_shortfall_bb_per_hand": -0.00014163716871698102
+    }
+  ],
+  "loss": {
+    "a_rake_on_preflop_allins": 0.002721656894709256,
+    "b_expected_postflop_rake": 0.36206852424057695,
+    "b_plus_c_exact": 0.2575721008276116,
+    "b_standard_error": 0.0021258883580549765,
+    "c_formula_shortfall": -0.10449642341296536,
+    "d_card_removal_bookkeeping": 0.009772924863477703,
+    "difference": -8.881784197001252e-16,
+    "e_three_way_allin_shares": 0.00005836477531705546,
+    "minus_seat_ev_sum": 0.27012504736111653,
+    "sum": 0.27012504736111564
+  },
+  "rake_share_by_pot_type": {
+    "FourBet": {
+      "rake_share_pct_of_pot": 6.706009279160141,
+      "solves": 16,
+      "spots": 1,
+      "standard_error": 0.09225201783470616,
+      "unweighted_mean": 6.706009279160141
+    },
+    "Limped": {
+      "rake_share_pct_of_pot": 13.363743115187892,
+      "solves": 16,
+      "spots": 1,
+      "standard_error": 0.267533265334808,
+      "unweighted_mean": 13.363743115187892
+    },
+    "Single": {
+      "rake_share_pct_of_pot": 11.783834827819732,
+      "solves": 80,
+      "spots": 5,
+      "standard_error": 0.1375096778842853,
+      "unweighted_mean": 11.93231964922056
+    },
+    "ThreeBet": {
+      "rake_share_pct_of_pot": 9.293506919129833,
+      "solves": 48,
+      "spots": 3,
+      "standard_error": 0.06667829460067143,
+      "unweighted_mean": 9.332029133048371
+    }
+  },
+  "seat_ev_recomputed_from_charts": [
+    0.09545241060230233,
+    0.11189410092689854,
+    0.1369139490224809,
+    0.17474031338608495,
+    -0.31068492617895965,
+    -0.47844089511992366
+  ],
+  "seat_ev_shipped_meta": [
+    0.09545201897098694,
+    0.1118893501125726,
+    0.13691441351862718,
+    0.1747373046732139,
+    -0.31069006064428534,
+    -0.478436762712694
+  ],
+  "seat_ev_sum_recomputed_from_charts": -0.27012504736111653,
+  "seat_ev_sum_shipped_meta": -0.2701337360815787,
+  "terminal_probability_sum": 0.9918513133960706,
+  "units": "bb per hand, summed over the six seats; losses are positive except where signed"
+}
