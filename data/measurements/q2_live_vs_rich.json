@@ -1,0 +1,2289 @@
+{
+  "app_solve": "live",
+  "by_line_reach": [
+    {
+      "grades": 59378,
+      "identical_pct": 82.18195291185287,
+      "line_reach_below": 2.0,
+      "line_reach_from": 0.1,
+      "one_off_pct": 16.529691131395467,
+      "two_plus_off_pct": 1.288355956751659
+    },
+    {
+      "grades": 16158,
+      "identical_pct": 84.10075504394108,
+      "line_reach_below": 0.1,
+      "line_reach_from": 0.01,
+      "one_off_pct": 14.141601683376656,
+      "two_plus_off_pct": 1.7576432726822626
+    },
+    {
+      "grades": 11117,
+      "identical_pct": 78.6723036790501,
+      "line_reach_below": 0.01,
+      "line_reach_from": 0.001,
+      "one_off_pct": 17.648646217504723,
+      "two_plus_off_pct": 3.679050103445174
+    },
+    {
+      "grades": 61578,
+      "identical_pct": 68.07626100230601,
+      "line_reach_below": 0.001,
+      "line_reach_from": 0.0,
+      "one_off_pct": 18.095748481600573,
+      "two_plus_off_pct": 13.82799051609341
+    }
+  ],
+  "by_pot_type": {
+    "3BP": {
+      "grades": 56831,
+      "grades_identical": 41909,
+      "grades_one_off": 10840,
+      "grades_two_plus_off": 4082,
+      "hand_decisions": 19679,
+      "reach_weighted": {
+        "best_ev_action_differs_and_costs_over_half_pct_pot_pct": 0.18457709916203638,
+        "best_ev_action_differs_pct": 34.303423921532406,
+        "confusion_pct_rows_app_cols_reference": [
+          [
+            60.52862938219645,
+            0.886756940107275,
+            0.073266112749824,
+            0.001952241866030508,
+            0.00018502647010363075
+          ],
+          [
+            13.794645536918573,
+            4.320345872208766,
+            0.811484570571331,
+            0.029967316238432906,
+            0.00007354337130512948
+          ],
+          [
+            1.7982996179426873,
+            2.52441869779274,
+            3.4632935442107446,
+            0.5440463724817174,
+            0.006231584085885489
+          ],
+          [
+            0.06403072016056133,
+            0.24213796379451263,
+            1.0898647834537705,
+            3.7128386122793473,
+            0.2500492771552363
+          ],
+          [
+            0.00016129799501219793,
+            0.00021963755897157387,
+            0.043144533653141574,
+            0.5136657631097364,
+            5.300291051625862
+          ]
+        ],
+        "ev_loss_error_pct_pot": {
+          "absolute": [
+            0.1855486232321875,
+            0.6899336204441915,
+            1.6612869220427198,
+            2.8746596827651514,
+            6.6218843005952435,
+            249.55924079028523
+          ],
+          "quantiles": [
+            0.5,
+            0.75,
+            0.9,
+            0.95,
+            0.99,
+            1.0
+          ],
+          "share_over_0.5": 32.473435242759905,
+          "share_over_1": 17.381335529568403,
+          "share_over_2": 8.285592801840664,
+          "signed_mean": 0.3494249258077459,
+          "signed_p5_p50_p95": [
+            -0.5995797821969697,
+            0.0816795712425595,
+            2.390588008996212
+          ]
+        },
+        "harsher_than_reference_pct": 20.07058855238005,
+        "identical_pct": 77.32539846252058,
+        "milder_than_reference_pct": 2.604012985097124,
+        "one_off_pct": 20.41493194159073,
+        "two_plus_off_pct": 2.259669595886474
+      },
+      "spots": 10,
+      "unweighted": {
+        "best_ev_action_differs_and_costs_over_half_pct_pot_pct": 13.51186544031709,
+        "best_ev_action_differs_pct": 28.167081660653487,
+        "confusion_pct_rows_app_cols_reference": [
+          [
+            45.03176083475004,
+            2.495117101581917,
+            0.5366789252344702,
+            0.41526631591913105,
+            0.4610159947915781
+          ],
+          [
+            6.9486723795109615,
+            3.9045591314601316,
+            1.1367035596769304,
+            0.37831465221446225,
+            0.4627755978251338
+          ],
+          [
+            1.2985870387640457,
+            1.7877566820925028,
+            3.074026499621783,
+            1.2194049022540436,
+            0.6704087557846959
+          ],
+          [
+            0.8815611198113681,
+            0.4170259189526867,
+            1.319702275166713,
+            5.435413770653335,
+            2.289243546655886
+          ],
+          [
+            0.9097147683482577,
+            0.2868152944695681,
+            0.46453520085868943,
+            1.8774964368038385,
+            16.297443296790693
+          ]
+        ],
+        "ev_loss_error_pct_pot": {
+          "absolute": [
+            0.6142229352678571,
+            3.5174608757898893,
+            12.539035232598724,
+            24.020277043039066,
+            78.46570405505952,
+            249.55924079028523
+          ],
+          "quantiles": [
+            0.5,
+            0.75,
+            0.9,
+            0.95,
+            0.99,
+            1.0
+          ],
+          "share_over_0.5": 53.01507979799757,
+          "share_over_1": 42.79530537910647,
+          "share_over_2": 32.74269324840316,
+          "signed_mean": -0.4982119873562734,
+          "signed_p5_p50_p95": [
+            -14.302783725529254,
+            0.0,
+            10.755786343599222
+          ]
+        },
+        "harsher_than_reference_pct": 16.191867114778905,
+        "identical_pct": 73.7432035332829,
+        "milder_than_reference_pct": 10.064929351938202,
+        "one_off_pct": 19.074096883743028,
+        "two_plus_off_pct": 7.182699582974081
+      }
+    },
+    "SRP": {
+      "grades": 91400,
+      "grades_identical": 71144,
+      "grades_one_off": 14365,
+      "grades_two_plus_off": 5891,
+      "hand_decisions": 32031,
+      "reach_weighted": {
+        "best_ev_action_differs_and_costs_over_half_pct_pot_pct": 0.1844673582151266,
+        "best_ev_action_differs_pct": 33.0984397251163,
+        "confusion_pct_rows_app_cols_reference": [
+          [
+            65.80855291356491,
+            1.4826106695385635,
+            0.1396698320203747,
+            0.102034310495633,
+            0.0012584641506907177
+          ],
+          [
+            7.033965411569098,
+            4.702916959770663,
+            1.169731388104195,
+            0.05862304590619471,
+            0.0006962248503315024
+          ],
+          [
+            0.48579503793862894,
+            1.8842721577635113,
+            4.448636269349824,
+            0.5547460017696924,
+            0.0023127515791505483
+          ],
+          [
+            0.012402492555143025,
+            0.07491125240257579,
+            1.164441184708711,
+            4.326048993785572,
+            0.2184900344057408
+          ],
+          [
+            0.00006680604629624697,
+            0.00007487675184925654,
+            0.00016808045570191105,
+            0.38981115155292545,
+            5.93776368896614
+          ]
+        ],
+        "ev_loss_error_pct_pot": {
+          "absolute": [
+            0.12359619140625,
+            0.4506503018465909,
+            1.2029845857880805,
+            2.0683748968716316,
+            4.914034650625426,
+            250.76029626398142
+          ],
+          "quantiles": [
+            0.5,
+            0.75,
+            0.9,
+            0.95,
+            0.99,
+            1.0
+          ],
+          "share_over_0.5": 23.056584396528844,
+          "share_over_1": 12.268392373062099,
+          "share_over_2": 5.249802362832488,
+          "signed_mean": 0.1253740004173826,
+          "signed_p5_p50_p95": [
+            -0.8367143110795454,
+            0.02283269708806818,
+            1.4889509158026906
+          ]
+        },
+        "harsher_than_reference_pct": 11.04590845174448,
+        "identical_pct": 85.2239188254363,
+        "milder_than_reference_pct": 3.730172722820599,
+        "one_off_pct": 13.89806799941249,
+        "two_plus_off_pct": 0.8780131751525706
+      },
+      "spots": 10,
+      "unweighted": {
+        "best_ev_action_differs_and_costs_over_half_pct_pot_pct": 18.553900908494896,
+        "best_ev_action_differs_pct": 31.27595142205988,
+        "confusion_pct_rows_app_cols_reference": [
+          [
+            47.33369803060166,
+            3.0437636761487554,
+            0.28993435448577726,
+            0.3391684901531726,
+            0.9168490153172777
+          ],
+          [
+            5.399343544858259,
+            4.05251641137852,
+            0.9146608315098379,
+            0.29649890590809663,
+            0.5897155361050288
+          ],
+          [
+            0.8785557986870813,
+            1.2724288840262439,
+            2.9562363238511637,
+            0.9431072210065552,
+            0.43216630196936373
+          ],
+          [
+            0.850109409190364,
+            0.31400437636761497,
+            1.10175054704594,
+            5.292122538293666,
+            1.7056892778993227
+          ],
+          [
+            1.0590809628008642,
+            0.2264770240700227,
+            0.2527352297593008,
+            1.3358862144419978,
+            18.203501094097398
+          ]
+        ],
+        "ev_loss_error_pct_pot": {
+          "absolute": [
+            0.586090087890625,
+            4.692882846205155,
+            17.819178430109076,
+            31.122347272323903,
+            60.761390227437666,
+            250.76029626398142
+          ],
+          "quantiles": [
+            0.5,
+            0.75,
+            0.9,
+            0.95,
+            0.99,
+            1.0
+          ],
+          "share_over_0.5": 51.733041575492344,
+          "share_over_1": 43.548140043763674,
+          "share_over_2": 35.14004376367615,
+          "signed_mean": -1.6240462627931154,
+          "signed_p5_p50_p95": [
+            -23.791061085066342,
+            0.0,
+            11.230365205202375
+          ]
+        },
+        "harsher_than_reference_pct": 12.690371991247265,
+        "identical_pct": 77.83807439824945,
+        "milder_than_reference_pct": 9.471553610503282,
+        "one_off_pct": 15.716630196936542,
+        "two_plus_off_pct": 6.445295404814004
+      }
+    }
+  },
+  "overall": {
+    "grades": 148231,
+    "grades_identical": 113053,
+    "grades_one_off": 25205,
+    "grades_two_plus_off": 9973,
+    "hand_decisions": 51710,
+    "reach_weighted": {
+      "best_ev_action_differs_and_costs_over_half_pct_pot_pct": 0.18452195724304796,
+      "best_ev_action_differs_pct": 33.69795128060634,
+      "confusion_pct_rows_app_cols_reference": [
+        [
+          63.17204446347341,
+          1.1850735208786485,
+          0.10651140350633005,
+          0.0520587345091162,
+          0.0007224473885721293
+        ],
+        [
+          10.40988367496392,
+          4.511881635276835,
+          0.9908422894206181,
+          0.04431392325246309,
+          0.00038529137347014767
+        ],
+        [
+          1.1411888888931863,
+          2.2039267421641218,
+          3.956609366756719,
+          0.5494031851809899,
+          0.004269604733771207
+        ],
+        [
+          0.03818283909547173,
+          0.1584152340506171,
+          1.1272017605166986,
+          4.0198448711461285,
+          0.23424901456773897
+        ],
+        [
+          0.0001139902185243992,
+          0.00014716247510889922,
+          0.021628198454947383,
+          0.45165745065419977,
+          5.619444307053725
+        ]
+      ],
+      "ev_loss_error_pct_pot": {
+        "absolute": [
+          0.14894242720170456,
+          0.5731940991950758,
+          1.4413016183035714,
+          2.5140700633542163,
+          5.774307847955788,
+          250.76029626398142
+        ],
+        "quantiles": [
+          0.5,
+          0.75,
+          0.9,
+          0.95,
+          0.99,
+          1.0
+        ],
+        "share_over_0.5": 27.758850761159255,
+        "share_over_1": 14.821519848658632,
+        "share_over_2": 6.765712034177862,
+        "signed_mean": 0.23725292338546958,
+        "signed_p5_p50_p95": [
+          -0.7384948730468751,
+          0.047468705610795456,
+          1.893820006990693
+        ]
+      },
+      "harsher_than_reference_pct": 15.552345941486829,
+      "identical_pct": 81.27982464370719,
+      "milder_than_reference_pct": 3.167829414811725,
+      "one_off_pct": 17.152237638346893,
+      "two_plus_off_pct": 1.5679377179515739
+    },
+    "spots": 20,
+    "unweighted": {
+      "best_ev_action_differs_and_costs_over_half_pct_pot_pct": 16.635080255269774,
+      "best_ev_action_differs_pct": 30.092825372268422,
+      "confusion_pct_rows_app_cols_reference": [
+        [
+          46.45114719597934,
+          2.8334154124306266,
+          0.3845349488298691,
+          0.3683440036159798,
+          0.7420849889699246
+        ],
+        [
+          5.993348220006711,
+          3.9957903542444297,
+          0.9997908669576627,
+          0.32786664058125653,
+          0.541047419230799
+        ],
+        [
+          1.0395936072751406,
+          1.470002900877698,
+          3.001396469024728,
+          1.049038325316576,
+          0.5235072285824189
+        ],
+        [
+          0.8621678326396036,
+          0.35350230383658127,
+          1.1853121142001444,
+          5.347059656886055,
+          1.9294209713218071
+        ],
+        [
+          1.001814735109399,
+          0.24961040538079154,
+          0.333938245036465,
+          1.5435367770574453,
+          17.472728376646675
+        ]
+      ],
+      "ev_loss_error_pct_pot": {
+        "absolute": [
+          0.5992664155505951,
+          4.181328476501366,
+          15.792042049553872,
+          29.36151015300493,
+          65.2240367595732,
+          250.76029626398142
+        ],
+        "quantiles": [
+          0.5,
+          0.75,
+          0.9,
+          0.95,
+          0.99,
+          1.0
+        ],
+        "share_over_0.5": 52.22456841011664,
+        "share_over_1": 43.25950712064278,
+        "share_over_2": 34.22091195498917,
+        "signed_mean": -1.192407214906037,
+        "signed_p5_p50_p95": [
+          -20.136242274839677,
+          0.0,
+          11.03484356989626
+        ]
+      },
+      "harsher_than_reference_pct": 14.03282714142116,
+      "identical_pct": 76.268122052742,
+      "milder_than_reference_pct": 9.699050805836835,
+      "one_off_pct": 17.003865588169816,
+      "two_plus_off_pct": 6.72801235908818
+    }
+  },
+  "reference_solve": "rich",
+  "spots": [
+    {
+      "app_solve": {
+        "exploitability_pct": 0.6703241467475891,
+        "iterations": 104,
+        "memory_gb": 1.644092896,
+        "seconds": 25.343
+      },
+      "board": "4c9dKh",
+      "expected_rake_pct_pot": 11.748998252284782,
+      "flop_decision_nodes": 14,
+      "grades": 9774,
+      "hand_decisions_any_reach": 5887,
+      "hand_decisions_own_reach_zero_in_app_solve": 1046,
+      "hand_decisions_zero_reach_in_app_solve_only": 1,
+      "identical_pct": 74.02291794556987,
+      "identical_pct_reach_weighted": 85.40980812195477,
+      "ip": "BTN",
+      "line_reach": 0.0532999989916387,
+      "of_those_every_action_graded_best": 1046,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "pot_type": "SRP",
+      "preflop": "F-F-F-R-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.05972844734787941,
+        "iterations": 1032,
+        "memory_gb": 20.260023838,
+        "seconds": 4111.229
+      },
+      "spot": "SRP-02",
+      "stack_bb": 97.5,
+      "two_plus_off_pct": 9.84243912420708,
+      "two_plus_off_pct_reach_weighted": 0.3555823583923399
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.7000815868377686,
+        "iterations": 96,
+        "memory_gb": 1.2875925279999998,
+        "seconds": 19.359
+      },
+      "board": "8cTdJh",
+      "expected_rake_pct_pot": 12.295015635064654,
+      "flop_decision_nodes": 14,
+      "grades": 7460,
+      "hand_decisions_any_reach": 4907,
+      "hand_decisions_own_reach_zero_in_app_solve": 989,
+      "hand_decisions_zero_reach_in_app_solve_only": 36,
+      "identical_pct": 81.38069705093834,
+      "identical_pct_reach_weighted": 84.07208972091793,
+      "ip": "CO",
+      "line_reach": 0.03696421850818224,
+      "of_those_every_action_graded_best": 989,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "pot_type": "SRP",
+      "preflop": "F-F-R-F-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.051190461963415146,
+        "iterations": 1032,
+        "memory_gb": 15.876994138,
+        "seconds": 2573.774
+      },
+      "spot": "SRP-05",
+      "stack_bb": 97.5,
+      "two_plus_off_pct": 5.348525469168901,
+      "two_plus_off_pct_reach_weighted": 2.413341212294092
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.7438645958900452,
+        "iterations": 88,
+        "memory_gb": 1.019481106,
+        "seconds": 14.0
+      },
+      "board": "4c5dTd",
+      "expected_rake_pct_pot": 13.464323465403616,
+      "flop_decision_nodes": 14,
+      "grades": 14139,
+      "hand_decisions_any_reach": 6426,
+      "hand_decisions_own_reach_zero_in_app_solve": 1132,
+      "hand_decisions_zero_reach_in_app_solve_only": 182,
+      "identical_pct": 80.19661928000566,
+      "identical_pct_reach_weighted": 85.83577340899538,
+      "ip": "BTN",
+      "line_reach": 0.0532999989916387,
+      "of_those_every_action_graded_best": 1132,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "pot_type": "SRP",
+      "preflop": "F-F-F-R-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09967041015625,
+        "iterations": 592,
+        "memory_gb": 12.517436846,
+        "seconds": 1332.785
+      },
+      "spot": "SRP-09",
+      "stack_bb": 97.5,
+      "two_plus_off_pct": 5.488365513827003,
+      "two_plus_off_pct_reach_weighted": 0.8034211877580202
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.7476182579994202,
+        "iterations": 88,
+        "memory_gb": 0.994492486,
+        "seconds": 12.701
+      },
+      "board": "TcJdQc",
+      "expected_rake_pct_pot": 12.144445039600116,
+      "flop_decision_nodes": 14,
+      "grades": 10833,
+      "hand_decisions_any_reach": 6265,
+      "hand_decisions_own_reach_zero_in_app_solve": 1414,
+      "hand_decisions_zero_reach_in_app_solve_only": 90,
+      "identical_pct": 78.10394165974337,
+      "identical_pct_reach_weighted": 85.74387136665563,
+      "ip": "BTN",
+      "line_reach": 0.0532999989916387,
+      "of_those_every_action_graded_best": 1414,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "pot_type": "SRP",
+      "preflop": "F-F-F-R-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.08393721282482147,
+        "iterations": 1064,
+        "memory_gb": 12.213097226,
+        "seconds": 2126.602
+      },
+      "spot": "SRP-12",
+      "stack_bb": 97.5,
+      "two_plus_off_pct": 7.2371457583310255,
+      "two_plus_off_pct_reach_weighted": 1.2927608720203794
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.6695218682289124,
+        "iterations": 96,
+        "memory_gb": 0.7539435760000001,
+        "seconds": 11.835
+      },
+      "board": "3cJcAd",
+      "expected_rake_pct_pot": 12.118328464825334,
+      "flop_decision_nodes": 14,
+      "grades": 9860,
+      "hand_decisions_any_reach": 4697,
+      "hand_decisions_own_reach_zero_in_app_solve": 785,
+      "hand_decisions_zero_reach_in_app_solve_only": 231,
+      "identical_pct": 76.10547667342799,
+      "identical_pct_reach_weighted": 80.57472078500435,
+      "ip": "CO",
+      "line_reach": 0.03696421850818224,
+      "of_those_every_action_graded_best": 785,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "pot_type": "SRP",
+      "preflop": "F-F-R-F-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09969034790992737,
+        "iterations": 880,
+        "memory_gb": 9.260481768,
+        "seconds": 1705.37
+      },
+      "spot": "SRP-15",
+      "stack_bb": 97.5,
+      "two_plus_off_pct": 6.663286004056795,
+      "two_plus_off_pct_reach_weighted": 0.7679281022117236
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.6887227892875671,
+        "iterations": 96,
+        "memory_gb": 0.649485562,
+        "seconds": 9.858
+      },
+      "board": "2cTdJc",
+      "expected_rake_pct_pot": 13.213148100465745,
+      "flop_decision_nodes": 14,
+      "grades": 8318,
+      "hand_decisions_any_reach": 4025,
+      "hand_decisions_own_reach_zero_in_app_solve": 718,
+      "hand_decisions_zero_reach_in_app_solve_only": 166,
+      "identical_pct": 77.7350324597259,
+      "identical_pct_reach_weighted": 85.18930567702147,
+      "ip": "HJ",
+      "line_reach": 0.026950375355735936,
+      "of_those_every_action_graded_best": 718,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "pot_type": "SRP",
+      "preflop": "F-R-F-F-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09833526611328125,
+        "iterations": 472,
+        "memory_gb": 7.98955807,
+        "seconds": 808.122
+      },
+      "spot": "SRP-18",
+      "stack_bb": 97.5,
+      "two_plus_off_pct": 7.261360904063477,
+      "two_plus_off_pct_reach_weighted": 0.9448770557926706
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.7213153839111328,
+        "iterations": 96,
+        "memory_gb": 1.28069024,
+        "seconds": 17.9
+      },
+      "board": "TcQdAh",
+      "expected_rake_pct_pot": 10.142316039513977,
+      "flop_decision_nodes": 14,
+      "grades": 8948,
+      "hand_decisions_any_reach": 4319,
+      "hand_decisions_own_reach_zero_in_app_solve": 1154,
+      "hand_decisions_zero_reach_in_app_solve_only": 312,
+      "identical_pct": 77.50335270451498,
+      "identical_pct_reach_weighted": 87.60955685349978,
+      "ip": "BB",
+      "line_reach": 0.012779996914236282,
+      "of_those_every_action_graded_best": 1154,
+      "oop": "SB",
+      "pot_bb": 8.0,
+      "pot_type": "SRP",
+      "preflop": "F-F-F-F-C-R-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09927129745483398,
+        "iterations": 688,
+        "memory_gb": 10.85692635,
+        "seconds": 1247.804
+      },
+      "spot": "SRP-21",
+      "stack_bb": 96.0,
+      "two_plus_off_pct": 4.604380867232901,
+      "two_plus_off_pct_reach_weighted": 0.6906036926965745
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.6515729427337646,
+        "iterations": 96,
+        "memory_gb": 0.775112168,
+        "seconds": 13.26
+      },
+      "board": "3c5dKc",
+      "expected_rake_pct_pot": 12.196743347821803,
+      "flop_decision_nodes": 14,
+      "grades": 9579,
+      "hand_decisions_any_reach": 4466,
+      "hand_decisions_own_reach_zero_in_app_solve": 1036,
+      "hand_decisions_zero_reach_in_app_solve_only": 606,
+      "identical_pct": 78.25451508508195,
+      "identical_pct_reach_weighted": 90.78043429861081,
+      "ip": "BB",
+      "line_reach": 0.012779996914236282,
+      "of_those_every_action_graded_best": 1036,
+      "oop": "SB",
+      "pot_bb": 8.0,
+      "pot_type": "SRP",
+      "preflop": "F-F-F-F-C-R-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09949075430631638,
+        "iterations": 568,
+        "memory_gb": 6.55301484,
+        "seconds": 854.584
+      },
+      "spot": "SRP-25",
+      "stack_bb": 96.0,
+      "two_plus_off_pct": 5.710408184570414,
+      "two_plus_off_pct_reach_weighted": 0.6026730155730623
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.6651992797851562,
+        "iterations": 120,
+        "memory_gb": 0.32240114,
+        "seconds": 6.77
+      },
+      "board": "3c4c6c",
+      "expected_rake_pct_pot": 10.49043310362947,
+      "flop_decision_nodes": 14,
+      "grades": 7515,
+      "hand_decisions_any_reach": 4193,
+      "hand_decisions_own_reach_zero_in_app_solve": 640,
+      "hand_decisions_zero_reach_in_app_solve_only": 27,
+      "identical_pct": 75.51563539587492,
+      "identical_pct_reach_weighted": 81.83842171914415,
+      "ip": "HJ",
+      "line_reach": 0.026950375355735936,
+      "of_those_every_action_graded_best": 640,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "pot_type": "SRP",
+      "preflop": "F-R-F-F-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09994819015264511,
+        "iterations": 1088,
+        "memory_gb": 3.93035597,
+        "seconds": 968.274
+      },
+      "spot": "SRP-28",
+      "stack_bb": 97.5,
+      "two_plus_off_pct": 6.733200266134398,
+      "two_plus_off_pct_reach_weighted": 0.37127559919221753
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.6528953909873962,
+        "iterations": 104,
+        "memory_gb": 0.408449666,
+        "seconds": 6.739
+      },
+      "board": "2c7d8c",
+      "expected_rake_pct_pot": 13.437662137905726,
+      "flop_decision_nodes": 14,
+      "grades": 4974,
+      "hand_decisions_any_reach": 2471,
+      "hand_decisions_own_reach_zero_in_app_solve": 516,
+      "hand_decisions_zero_reach_in_app_solve_only": 58,
+      "identical_pct": 79.65420184961802,
+      "identical_pct_reach_weighted": 86.36406016194499,
+      "ip": "BTN",
+      "line_reach": 0.00395538564318082,
+      "of_those_every_action_graded_best": 516,
+      "oop": "UTG",
+      "pot_bb": 6.5,
+      "pot_type": "SRP",
+      "preflop": "R-F-F-C-F-F",
+      "reference_solve": {
+        "exploitability_pct": 0.09994154423475266,
+        "iterations": 904,
+        "memory_gb": 4.408181614,
+        "seconds": 820.577
+      },
+      "spot": "SRP-31",
+      "stack_bb": 97.5,
+      "two_plus_off_pct": 4.90550864495376,
+      "two_plus_off_pct_reach_weighted": 0.026691312957666174
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.7368976473808289,
+        "iterations": 80,
+        "memory_gb": 0.500006614,
+        "seconds": 7.866
+      },
+      "board": "4c6dQh",
+      "expected_rake_pct_pot": 8.973656497947601,
+      "flop_decision_nodes": 16,
+      "grades": 7331,
+      "hand_decisions_any_reach": 3352,
+      "hand_decisions_own_reach_zero_in_app_solve": 673,
+      "hand_decisions_zero_reach_in_app_solve_only": 256,
+      "identical_pct": 74.23271040785704,
+      "identical_pct_reach_weighted": 83.29700068345967,
+      "ip": "BTN",
+      "line_reach": 0.009775830257243793,
+      "of_those_every_action_graded_best": 673,
+      "oop": "BB",
+      "pot_bb": 22.5,
+      "pot_type": "3BP",
+      "preflop": "F-F-F-R-F-R-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09788106381893158,
+        "iterations": 368,
+        "memory_gb": 1.799570404,
+        "seconds": 192.628
+      },
+      "spot": "3BP-02",
+      "stack_bb": 89.0,
+      "two_plus_off_pct": 7.6933569772200245,
+      "two_plus_off_pct_reach_weighted": 0.8826255471234917
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.46451735496520996,
+        "iterations": 80,
+        "memory_gb": 0.450367514,
+        "seconds": 6.027
+      },
+      "board": "8c9dTh",
+      "expected_rake_pct_pot": 9.662344488829767,
+      "flop_decision_nodes": 16,
+      "grades": 5066,
+      "hand_decisions_any_reach": 2696,
+      "hand_decisions_own_reach_zero_in_app_solve": 511,
+      "hand_decisions_zero_reach_in_app_solve_only": 31,
+      "identical_pct": 79.53020134228188,
+      "identical_pct_reach_weighted": 92.31924261796996,
+      "ip": "CO",
+      "line_reach": 0.007102640043333755,
+      "of_those_every_action_graded_best": 511,
+      "oop": "SB",
+      "pot_bb": 21.0,
+      "pot_type": "3BP",
+      "preflop": "F-F-R-F-R-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09986001253128052,
+        "iterations": 368,
+        "memory_gb": 1.7446653719999998,
+        "seconds": 180.486
+      },
+      "spot": "3BP-04",
+      "stack_bb": 90.0,
+      "two_plus_off_pct": 5.073035925779708,
+      "two_plus_off_pct_reach_weighted": 0.4896826684056885
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.712034285068512,
+        "iterations": 96,
+        "memory_gb": 0.399343276,
+        "seconds": 6.22
+      },
+      "board": "2c7dKh",
+      "expected_rake_pct_pot": 9.112936916691716,
+      "flop_decision_nodes": 14,
+      "grades": 5017,
+      "hand_decisions_any_reach": 2093,
+      "hand_decisions_own_reach_zero_in_app_solve": 237,
+      "hand_decisions_zero_reach_in_app_solve_only": 132,
+      "identical_pct": 73.98843930635839,
+      "identical_pct_reach_weighted": 55.742409357238124,
+      "ip": "BTN",
+      "line_reach": 0.006091479711664695,
+      "of_those_every_action_graded_best": 237,
+      "oop": "HJ",
+      "pot_bb": 16.5,
+      "pot_type": "3BP",
+      "preflop": "F-R-F-R-F-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09759058803319931,
+        "iterations": 496,
+        "memory_gb": 2.4914143479999997,
+        "seconds": 325.994
+      },
+      "spot": "3BP-07",
+      "stack_bb": 92.5,
+      "two_plus_off_pct": 6.1590591987243375,
+      "two_plus_off_pct_reach_weighted": 9.870458067810722
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.5998796224594116,
+        "iterations": 80,
+        "memory_gb": 0.31406221,
+        "seconds": 4.328
+      },
+      "board": "6c6d8c",
+      "expected_rake_pct_pot": 9.531307330380823,
+      "flop_decision_nodes": 16,
+      "grades": 7174,
+      "hand_decisions_any_reach": 3448,
+      "hand_decisions_own_reach_zero_in_app_solve": 823,
+      "hand_decisions_zero_reach_in_app_solve_only": 171,
+      "identical_pct": 81.8650683022024,
+      "identical_pct_reach_weighted": 89.21750512385478,
+      "ip": "BTN",
+      "line_reach": 0.009775830257243793,
+      "of_those_every_action_graded_best": 823,
+      "oop": "BB",
+      "pot_bb": 22.5,
+      "pot_type": "3BP",
+      "preflop": "F-F-F-R-F-R-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09721747785806656,
+        "iterations": 392,
+        "memory_gb": 1.126045014,
+        "seconds": 141.905
+      },
+      "spot": "3BP-09",
+      "stack_bb": 89.0,
+      "two_plus_off_pct": 3.0387510454418734,
+      "two_plus_off_pct_reach_weighted": 0.20676100258022329
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.7216269969940186,
+        "iterations": 80,
+        "memory_gb": 0.32341196,
+        "seconds": 4.128
+      },
+      "board": "4c4dJh",
+      "expected_rake_pct_pot": 8.350202686830544,
+      "flop_decision_nodes": 14,
+      "grades": 4966,
+      "hand_decisions_any_reach": 2376,
+      "hand_decisions_own_reach_zero_in_app_solve": 580,
+      "hand_decisions_zero_reach_in_app_solve_only": 31,
+      "identical_pct": 73.25815545710833,
+      "identical_pct_reach_weighted": 73.17984954983561,
+      "ip": "BTN",
+      "line_reach": 0.009427858238840493,
+      "of_those_every_action_graded_best": 580,
+      "oop": "CO",
+      "pot_bb": 16.5,
+      "pot_type": "3BP",
+      "preflop": "F-F-R-R-F-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09669633209705353,
+        "iterations": 352,
+        "memory_gb": 2.017583768,
+        "seconds": 184.903
+      },
+      "spot": "3BP-11",
+      "stack_bb": 92.5,
+      "two_plus_off_pct": 4.289166331051148,
+      "two_plus_off_pct_reach_weighted": 2.901101392966122
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.7352454662322998,
+        "iterations": 112,
+        "memory_gb": 0.283820468,
+        "seconds": 5.675
+      },
+      "board": "2c6dQd",
+      "expected_rake_pct_pot": 9.277687962211035,
+      "flop_decision_nodes": 16,
+      "grades": 6141,
+      "hand_decisions_any_reach": 2784,
+      "hand_decisions_own_reach_zero_in_app_solve": 190,
+      "hand_decisions_zero_reach_in_app_solve_only": 0,
+      "identical_pct": 76.53476632470282,
+      "identical_pct_reach_weighted": 78.57085032396333,
+      "ip": "CO",
+      "line_reach": 0.007102640043333755,
+      "of_those_every_action_graded_best": 190,
+      "oop": "SB",
+      "pot_bb": 21.0,
+      "pot_type": "3BP",
+      "preflop": "F-F-R-F-R-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.0970146507024765,
+        "iterations": 416,
+        "memory_gb": 1.094700036,
+        "seconds": 139.135
+      },
+      "spot": "3BP-14",
+      "stack_bb": 90.0,
+      "two_plus_off_pct": 4.673505943657385,
+      "two_plus_off_pct_reach_weighted": 0.4809324557386929
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.6975587606430054,
+        "iterations": 80,
+        "memory_gb": 0.23183218,
+        "seconds": 3.218
+      },
+      "board": "7c9cJd",
+      "expected_rake_pct_pot": 9.728080810786633,
+      "flop_decision_nodes": 14,
+      "grades": 4145,
+      "hand_decisions_any_reach": 1967,
+      "hand_decisions_own_reach_zero_in_app_solve": 370,
+      "hand_decisions_zero_reach_in_app_solve_only": 88,
+      "identical_pct": 70.63932448733414,
+      "identical_pct_reach_weighted": 80.70194119653382,
+      "ip": "CO",
+      "line_reach": 0.00689479462089337,
+      "of_those_every_action_graded_best": 370,
+      "oop": "HJ",
+      "pot_bb": 16.5,
+      "pot_type": "3BP",
+      "preflop": "F-R-R-F-F-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.0973612442612648,
+        "iterations": 432,
+        "memory_gb": 1.437367284,
+        "seconds": 168.419
+      },
+      "spot": "3BP-16",
+      "stack_bb": 92.5,
+      "two_plus_off_pct": 9.819059107358264,
+      "two_plus_off_pct_reach_weighted": 1.7250916589081073
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.697750449180603,
+        "iterations": 120,
+        "memory_gb": 0.208066796,
+        "seconds": 3.922
+      },
+      "board": "TcJdJh",
+      "expected_rake_pct_pot": 9.679051700175345,
+      "flop_decision_nodes": 14,
+      "grades": 2229,
+      "hand_decisions_any_reach": 1673,
+      "hand_decisions_own_reach_zero_in_app_solve": 60,
+      "hand_decisions_zero_reach_in_app_solve_only": 6,
+      "identical_pct": 67.60879318079857,
+      "identical_pct_reach_weighted": 84.83571702575833,
+      "ip": "HJ",
+      "line_reach": 0.004765473082021015,
+      "of_those_every_action_graded_best": 60,
+      "oop": "UTG",
+      "pot_bb": 16.5,
+      "pot_type": "3BP",
+      "preflop": "R-R-F-F-F-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.053658340126276016,
+        "iterations": 1032,
+        "memory_gb": 1.287884972,
+        "seconds": 182.76
+      },
+      "spot": "3BP-19",
+      "stack_bb": 92.5,
+      "two_plus_off_pct": 13.100044863167339,
+      "two_plus_off_pct_reach_weighted": 0.26387400250869625
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.7497576475143433,
+        "iterations": 120,
+        "memory_gb": 0.174441404,
+        "seconds": 3.772
+      },
+      "board": "7c8c9c",
+      "expected_rake_pct_pot": 8.822512930802873,
+      "flop_decision_nodes": 16,
+      "grades": 7574,
+      "hand_decisions_any_reach": 3656,
+      "hand_decisions_own_reach_zero_in_app_solve": 69,
+      "hand_decisions_zero_reach_in_app_solve_only": 3,
+      "identical_pct": 70.74201214681806,
+      "identical_pct_reach_weighted": 73.2645661470279,
+      "ip": "BTN",
+      "line_reach": 0.013314178183125715,
+      "of_those_every_action_graded_best": 69,
+      "oop": "SB",
+      "pot_bb": 21.0,
+      "pot_type": "3BP",
+      "preflop": "F-F-F-R-R-F-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09972581267356873,
+        "iterations": 392,
+        "memory_gb": 0.667611982,
+        "seconds": 79.436
+      },
+      "spot": "3BP-21",
+      "stack_bb": 90.0,
+      "two_plus_off_pct": 7.974650118827568,
+      "two_plus_off_pct_reach_weighted": 1.1657980446481901
+    },
+    {
+      "app_solve": {
+        "exploitability_pct": 0.6627569198608398,
+        "iterations": 96,
+        "memory_gb": 0.15424410800000002,
+        "seconds": 2.33
+      },
+      "board": "2c3c7c",
+      "expected_rake_pct_pot": 8.500716784935847,
+      "flop_decision_nodes": 16,
+      "grades": 7188,
+      "hand_decisions_any_reach": 3536,
+      "hand_decisions_own_reach_zero_in_app_solve": 884,
+      "hand_decisions_zero_reach_in_app_solve_only": 222,
+      "identical_pct": 65.69282136894824,
+      "identical_pct_reach_weighted": 69.85658649773589,
+      "ip": "BTN",
+      "line_reach": 0.009775830257243793,
+      "of_those_every_action_graded_best": 884,
+      "oop": "BB",
+      "pot_bb": 22.5,
+      "pot_type": "3BP",
+      "preflop": "F-F-F-R-F-R-C",
+      "reference_solve": {
+        "exploitability_pct": 0.09992167353630066,
+        "iterations": 488,
+        "memory_gb": 0.54787592,
+        "seconds": 41.281
+      },
+      "spot": "3BP-23",
+      "stack_bb": 89.0,
+      "two_plus_off_pct": 12.952142459654981,
+      "two_plus_off_pct_reach_weighted": 2.1034249843022566
+    }
+  ],
+  "spots_not_compared": [],
+  "ten_worst": [
+    {
+      "action": "Raise to 37.1bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 37.1bb"
+      ],
+      "app": {
+        "best": "Raise to 37.1bb",
+        "ev_bb": [
+          0.0,
+          3.095737934112549,
+          3.1534805297851562
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.0,
+          0.9841916561126709,
+          0.0158083476126194
+        ]
+      },
+      "board": "TcJdJh",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": -185.34390351778913,
+      "flop_line": "Check, Bet 12.4bb",
+      "hand": "QsQc",
+      "hand_reach": 1.081151328460202e-8,
+      "ip": "HJ",
+      "line_reach": 7.522520014698632e-7,
+      "oop": "UTG",
+      "pot_bb": 28.88,
+      "preflop": "R-R-F-F-F-F-C",
+      "reference": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -38.4189338684082,
+          -53.527320861816406
+        ],
+        "ev_loss_bb": 53.5273193359375,
+        "ev_loss_pct_pot": 185.34390351778913,
+        "grade": "Blunder",
+        "mix": [
+          0.0151519775390625,
+          0.9764404296875,
+          0.0084075927734375
+        ]
+      },
+      "spot": "3BP-19",
+      "suit_variants_equally_far_off": 3,
+      "to_act": "UTG"
+    },
+    {
+      "action": "Raise to 37.1bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 37.1bb"
+      ],
+      "app": {
+        "best": "Raise to 37.1bb",
+        "ev_bb": [
+          0.0,
+          0.1468774378299713,
+          0.30854737758636475
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.6259250640869141,
+          0.21799038350582123,
+          0.15608453750610352
+        ]
+      },
+      "board": "TcJdJh",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": -170.3565602817694,
+      "flop_line": "Check, Bet 12.4bb",
+      "hand": "9d9c",
+      "hand_reach": 1.081151328460202e-8,
+      "ip": "HJ",
+      "line_reach": 7.522520014698632e-7,
+      "oop": "UTG",
+      "pot_bb": 28.88,
+      "preflop": "R-R-F-F-F-F-C",
+      "reference": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -22.342927932739258,
+          -49.198974609375
+        ],
+        "ev_loss_bb": 49.198974609375,
+        "ev_loss_pct_pot": 170.3565602817694,
+        "grade": "Blunder",
+        "mix": [
+          0.764538049697876,
+          0.18471045792102814,
+          0.05075150728225708
+        ]
+      },
+      "spot": "3BP-19",
+      "suit_variants_equally_far_off": 4,
+      "to_act": "UTG"
+    },
+    {
+      "action": "Raise to 37.1bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 37.1bb"
+      ],
+      "app": {
+        "best": "Raise to 37.1bb",
+        "ev_bb": [
+          0.0,
+          -0.14415283501148224,
+          0.08229980617761612
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.9140027761459351,
+          0.0474693700671196,
+          0.03852785378694534
+        ]
+      },
+      "board": "TcJdJh",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": -156.53463347796918,
+      "flop_line": "Check, Bet 12.4bb",
+      "hand": "AsKd",
+      "hand_reach": 9.081670667843014e-9,
+      "ip": "HJ",
+      "line_reach": 7.522520014698632e-7,
+      "oop": "UTG",
+      "pot_bb": 28.88,
+      "preflop": "R-R-F-F-F-F-C",
+      "reference": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -30.9278621673584,
+          -45.20720291137695
+        ],
+        "ev_loss_bb": 45.2072021484375,
+        "ev_loss_pct_pot": 156.53463347796918,
+        "grade": "Blunder",
+        "mix": [
+          0.81439208984375,
+          0.09808349609375,
+          0.0875244140625
+        ]
+      },
+      "spot": "3BP-19",
+      "suit_variants_equally_far_off": 2,
+      "to_act": "UTG"
+    },
+    {
+      "action": "Raise to 37.1bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 37.1bb"
+      ],
+      "app": {
+        "best": "Raise to 37.1bb",
+        "ev_bb": [
+          0.0,
+          0.9832214117050171,
+          1.2415423393249512
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.00009155133739113808,
+          0.9058699607849121,
+          0.0940384790301323
+        ]
+      },
+      "board": "TcJdJh",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": -156.0718990759176,
+      "flop_line": "Check, Bet 12.4bb",
+      "hand": "KdQd",
+      "hand_reach": 1.0811018183845339e-8,
+      "ip": "HJ",
+      "line_reach": 7.522520014698632e-7,
+      "oop": "UTG",
+      "pot_bb": 28.88,
+      "preflop": "R-R-F-F-F-F-C",
+      "reference": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -24.976072311401367,
+          -45.07356262207031
+        ],
+        "ev_loss_bb": 45.073564453125,
+        "ev_loss_pct_pot": 156.0718990759176,
+        "grade": "Blunder",
+        "mix": [
+          0.008499274961650372,
+          0.928557276725769,
+          0.0629434660077095
+        ]
+      },
+      "spot": "3BP-19",
+      "suit_variants_equally_far_off": 2,
+      "to_act": "UTG"
+    },
+    {
+      "action": "Raise to 37.1bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 37.1bb"
+      ],
+      "app": {
+        "best": "Call",
+        "ev_bb": [
+          0.0,
+          0.7776702642440796,
+          0.7145276069641113
+        ],
+        "ev_loss_bb": 0.0631427001953125,
+        "ev_loss_pct_pot": 0.21863815857102667,
+        "grade": "Best",
+        "mix": [
+          0.3214874267578125,
+          0.544647216796875,
+          0.1338653564453125
+        ]
+      },
+      "board": "TcJdJh",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": -127.30099791635106,
+      "flop_line": "Check, Bet 12.4bb",
+      "hand": "AdKd",
+      "hand_reach": 1.0681774910600045e-8,
+      "ip": "HJ",
+      "line_reach": 7.522520014698632e-7,
+      "oop": "UTG",
+      "pot_bb": 28.88,
+      "preflop": "R-R-F-F-F-F-C",
+      "reference": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -21.565855026245117,
+          -36.82767105102539
+        ],
+        "ev_loss_bb": 36.8276708984375,
+        "ev_loss_pct_pot": 127.51963607492212,
+        "grade": "Blunder",
+        "mix": [
+          0.4580300748348236,
+          0.4468452036380768,
+          0.0951247438788414
+        ]
+      },
+      "spot": "3BP-19",
+      "suit_variants_equally_far_off": 2,
+      "to_act": "UTG"
+    },
+    {
+      "action": "Raise to 50.6bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 50.6bb",
+        "All-in 89bb"
+      ],
+      "app": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -23.132524490356445,
+          -47.81474685668945,
+          -34.34294509887695
+        ],
+        "ev_loss_bb": 47.81474609375,
+        "ev_loss_pct_pot": 121.41885752602843,
+        "grade": "Blunder",
+        "mix": [
+          0.6076573133468628,
+          0.36292192339897156,
+          0.018906794488430023,
+          0.01051394734531641
+        ]
+      },
+      "board": "2c3c7c",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": 121.41885752602843,
+      "flop_line": "Bet 16.9bb",
+      "hand": "AdKd",
+      "hand_reach": 4.0502769086406986e-7,
+      "ip": "BTN",
+      "line_reach": 0.0000919418651469922,
+      "oop": "BB",
+      "pot_bb": 39.38,
+      "preflop": "F-F-F-R-F-R-C",
+      "reference": {
+        "best": "Raise to 50.6bb",
+        "ev_bb": [
+          0.0,
+          1.5829706192016602,
+          4.459249496459961,
+          0.15317870676517487
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.6508590579032898,
+          0.3484848439693451,
+          0.00025939149782061577,
+          0.00039671640843153
+        ]
+      },
+      "spot": "3BP-23",
+      "suit_variants_equally_far_off": 4,
+      "to_act": "BTN"
+    },
+    {
+      "action": "Raise to 50.6bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 50.6bb",
+        "All-in 89bb"
+      ],
+      "app": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -23.129985809326172,
+          -47.81474685668945,
+          -34.34294509887695
+        ],
+        "ev_loss_bb": 47.81474609375,
+        "ev_loss_pct_pot": 121.41885752602843,
+        "grade": "Blunder",
+        "mix": [
+          0.6079379916191101,
+          0.36268749833106995,
+          0.018860727548599243,
+          0.010513787157833576
+        ]
+      },
+      "board": "2c3c7c",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": 121.41885752602843,
+      "flop_line": "Bet 16.9bb",
+      "hand": "AhKd",
+      "hand_reach": 3.086311015209944e-7,
+      "ip": "BTN",
+      "line_reach": 0.0000919418651469922,
+      "oop": "BB",
+      "pot_bb": 39.38,
+      "preflop": "F-F-F-R-F-R-C",
+      "reference": {
+        "best": "Raise to 50.6bb",
+        "ev_bb": [
+          0.0,
+          1.5844885110855103,
+          4.459249496459961,
+          0.15317870676517487
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.6510520577430725,
+          0.34829181432724,
+          0.0002593954559415579,
+          0.000396722462028265
+        ]
+      },
+      "spot": "3BP-23",
+      "suit_variants_equally_far_off": 6,
+      "to_act": "BTN"
+    },
+    {
+      "action": "Raise to 50.6bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 50.6bb",
+        "All-in 89bb"
+      ],
+      "app": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -24.293502807617188,
+          -47.135108947753906,
+          -47.64470291137695
+        ],
+        "ev_loss_bb": 47.135107421875,
+        "ev_loss_pct_pot": 119.69301021298882,
+        "grade": "Blunder",
+        "mix": [
+          0.993377685546875,
+          0.0065155029296875,
+          0.0,
+          0.0001068115234375
+        ]
+      },
+      "board": "2c3c7c",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": 119.69301021298882,
+      "flop_line": "Bet 16.9bb",
+      "hand": "Kd6d",
+      "hand_reach": 4.1856162192900823e-7,
+      "ip": "BTN",
+      "line_reach": 0.0000919418651469922,
+      "oop": "BB",
+      "pot_bb": 39.38,
+      "preflop": "F-F-F-R-F-R-C",
+      "reference": {
+        "best": "Raise to 50.6bb",
+        "ev_bb": [
+          0.0,
+          -0.5557922124862671,
+          2.515359401702881,
+          -7.965622425079346
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.8971225619316101,
+          0.10254180431365967,
+          0.00021359696984291077,
+          0.00012205541133880615
+        ]
+      },
+      "spot": "3BP-23",
+      "suit_variants_equally_far_off": 4,
+      "to_act": "BTN"
+    },
+    {
+      "action": "Raise to 50.6bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 50.6bb",
+        "All-in 89bb"
+      ],
+      "app": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -22.96855926513672,
+          -47.12799835205078,
+          -48.39604949951172
+        ],
+        "ev_loss_bb": 47.127998046875,
+        "ev_loss_pct_pot": 119.67495694991112,
+        "grade": "Blunder",
+        "mix": [
+          0.795318603515625,
+          0.2046051025390625,
+          0.0,
+          0.0000762939453125
+        ]
+      },
+      "board": "2c3c7c",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": 119.67495694991112,
+      "flop_line": "Bet 16.9bb",
+      "hand": "KdTd",
+      "hand_reach": 4.190283819025863e-7,
+      "ip": "BTN",
+      "line_reach": 0.0000919418651469922,
+      "oop": "BB",
+      "pot_bb": 39.38,
+      "preflop": "F-F-F-R-F-R-C",
+      "reference": {
+        "best": "Raise to 50.6bb",
+        "ev_bb": [
+          0.0,
+          0.029533691704273224,
+          2.602846622467041,
+          -8.283119201660156
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.8586165308952332,
+          0.14103248715400696,
+          0.00022889929823577404,
+          0.00012207962572574615
+        ]
+      },
+      "spot": "3BP-23",
+      "suit_variants_equally_far_off": 4,
+      "to_act": "BTN"
+    },
+    {
+      "action": "Raise to 50.6bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 50.6bb",
+        "All-in 89bb"
+      ],
+      "app": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -24.855241775512695,
+          -47.087703704833984,
+          -47.36265182495117
+        ],
+        "ev_loss_bb": 47.087705078125,
+        "ev_loss_pct_pot": 119.57263859351193,
+        "grade": "Blunder",
+        "mix": [
+          0.931060791015625,
+          0.0688018798828125,
+          0.0,
+          0.0001373291015625
+        ]
+      },
+      "board": "2c3c7c",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": 119.57263859351193,
+      "flop_line": "Bet 16.9bb",
+      "hand": "Kd4d",
+      "hand_reach": 4.186093691040398e-7,
+      "ip": "BTN",
+      "line_reach": 0.0000919418651469922,
+      "oop": "BB",
+      "pot_bb": 39.38,
+      "preflop": "F-F-F-R-F-R-C",
+      "reference": {
+        "best": "Raise to 50.6bb",
+        "ev_bb": [
+          0.0,
+          -0.5793176293373108,
+          2.6277875900268555,
+          -7.637590408325195
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.9133280515670776,
+          0.08630579710006714,
+          0.00024410337209701538,
+          0.00012205168604850769
+        ]
+      },
+      "spot": "3BP-23",
+      "suit_variants_equally_far_off": 4,
+      "to_act": "BTN"
+    }
+  ],
+  "ten_worst_hand_reach_at_least_0.0001": [
+    {
+      "action": "All-in 97.5bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "All-in 97.5bb"
+      ],
+      "app": {
+        "best": "Call",
+        "ev_bb": [
+          0.0,
+          23.425474166870117,
+          23.413352966308594
+        ],
+        "ev_loss_bb": 0.01212158203125,
+        "ev_loss_pct_pot": 0.09484805971244131,
+        "grade": "Best",
+        "mix": [
+          0.0,
+          0.9990997314453125,
+          0.0009002822916954756
+        ]
+      },
+      "board": "4c9dKh",
+      "categories_off": 4,
+      "ev_loss_error_pct_pot": -15.519702415884195,
+      "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb",
+      "hand": "4s4h",
+      "hand_reach": 0.0004398301796355785,
+      "ip": "BTN",
+      "line_reach": 0.1593283246424313,
+      "oop": "BB",
+      "pot_bb": 12.78,
+      "preflop": "F-F-F-R-F-C",
+      "reference": {
+        "best": "Call",
+        "ev_bb": [
+          0.0,
+          26.090307235717773,
+          24.094768524169922
+        ],
+        "ev_loss_bb": 1.99553955078125,
+        "ev_loss_pct_pot": 15.614550475596635,
+        "grade": "Blunder",
+        "mix": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "spot": "SRP-02",
+      "suit_variants_equally_far_off": 2,
+      "to_act": "BTN"
+    },
+    {
+      "action": "All-in 97.5bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "All-in 97.5bb"
+      ],
+      "app": {
+        "best": "All-in 97.5bb",
+        "ev_bb": [
+          0.0,
+          24.315813064575195,
+          24.316499710083008
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.0,
+          0.990890383720398,
+          0.009109635837376118
+        ]
+      },
+      "board": "4c5dTd",
+      "categories_off": 3,
+      "ev_loss_error_pct_pot": -9.821578669062989,
+      "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb",
+      "hand": "TsTh",
+      "hand_reach": 0.00013897582144599242,
+      "ip": "BTN",
+      "line_reach": 0.056845515805027114,
+      "oop": "BB",
+      "pot_bb": 12.78,
+      "preflop": "F-F-F-R-F-C",
+      "reference": {
+        "best": "Call",
+        "ev_bb": [
+          0.0,
+          25.888713836669922,
+          24.633516311645508
+        ],
+        "ev_loss_bb": 1.25519775390625,
+        "ev_loss_pct_pot": 9.821578669062989,
+        "grade": "Mistake",
+        "mix": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "spot": "SRP-09",
+      "suit_variants_equally_far_off": 1,
+      "to_act": "BTN"
+    },
+    {
+      "action": "Bet 4.1bb",
+      "actions": [
+        "Check",
+        "Bet 1.8bb",
+        "Bet 4.1bb"
+      ],
+      "app": {
+        "best": "Check",
+        "ev_bb": [
+          13.943160057067871,
+          13.878992080688477,
+          13.917080879211426
+        ],
+        "ev_loss_bb": 0.0260791015625,
+        "ev_loss_pct_pot": 0.47416548295454547,
+        "grade": "Best",
+        "mix": [
+          0.999969482421875,
+          0.0000152587890625,
+          0.0000152587890625
+        ]
+      },
+      "board": "8cTdJh",
+      "categories_off": 3,
+      "ev_loss_error_pct_pot": -9.146351207386362,
+      "flop_line": "(first to act)",
+      "hand": "Qc9c",
+      "hand_reach": 0.0030135221341566977,
+      "ip": "CO",
+      "line_reach": 1.0,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "preflop": "F-F-R-F-F-C",
+      "reference": {
+        "best": "Check",
+        "ev_bb": [
+          16.296783447265625,
+          15.875225067138672,
+          15.767655372619629
+        ],
+        "ev_loss_bb": 0.52912841796875,
+        "ev_loss_pct_pot": 9.620516690340908,
+        "grade": "Mistake",
+        "mix": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "spot": "SRP-05",
+      "suit_variants_equally_far_off": 4,
+      "to_act": "BB"
+    },
+    {
+      "action": "Bet 4.1bb",
+      "actions": [
+        "Check",
+        "Bet 1.8bb",
+        "Bet 4.1bb"
+      ],
+      "app": {
+        "best": "Check",
+        "ev_bb": [
+          11.724140167236328,
+          11.717087745666504,
+          11.718095779418945
+        ],
+        "ev_loss_bb": 0.006044921875,
+        "ev_loss_pct_pot": 0.10990767045454546,
+        "grade": "Best",
+        "mix": [
+          0.9994659423828125,
+          0.0003051711246371269,
+          0.0002288783434778452
+        ]
+      },
+      "board": "8cTdJh",
+      "categories_off": 3,
+      "ev_loss_error_pct_pot": -7.924405184659091,
+      "flop_line": "(first to act)",
+      "hand": "9h7h",
+      "hand_reach": 0.0030788164485618407,
+      "ip": "CO",
+      "line_reach": 1.0,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "preflop": "F-F-R-F-F-C",
+      "reference": {
+        "best": "Check",
+        "ev_bb": [
+          13.9053373336792,
+          13.569958686828613,
+          13.463449478149414
+        ],
+        "ev_loss_bb": 0.44188720703125,
+        "ev_loss_pct_pot": 8.034312855113637,
+        "grade": "Mistake",
+        "mix": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "spot": "SRP-05",
+      "suit_variants_equally_far_off": 3,
+      "to_act": "BB"
+    },
+    {
+      "action": "Fold",
+      "actions": [
+        "Fold",
+        "Call"
+      ],
+      "app": {
+        "best": "Fold",
+        "ev_bb": [
+          0.0,
+          -0.03366455063223839
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.0160677507519722,
+          0.9839322566986084
+        ]
+      },
+      "board": "6c6d8c",
+      "categories_off": 3,
+      "ev_loss_error_pct_pot": -7.902461048448128,
+      "flop_line": "Bet 7.4bb, Raise to 22.3bb, All-in 89bb",
+      "hand": "QcJc",
+      "hand_reach": 0.00017642667072293561,
+      "ip": "BTN",
+      "line_reach": 0.01192366082867284,
+      "oop": "BB",
+      "pot_bb": 133.79,
+      "preflop": "F-F-F-R-F-R-C",
+      "reference": {
+        "best": "Call",
+        "ev_bb": [
+          0.0,
+          10.572702407836914
+        ],
+        "ev_loss_bb": 10.57270263671875,
+        "ev_loss_pct_pot": 7.902461048448128,
+        "grade": "Mistake",
+        "mix": [
+          0.0,
+          1.0
+        ]
+      },
+      "spot": "3BP-09",
+      "suit_variants_equally_far_off": 1,
+      "to_act": "BTN"
+    },
+    {
+      "action": "Check",
+      "actions": [
+        "Check",
+        "Bet 6.9bb",
+        "Bet 15.8bb"
+      ],
+      "app": {
+        "best": "Bet 6.9bb",
+        "ev_bb": [
+          33.4961051940918,
+          35.1147575378418,
+          34.913272857666016
+        ],
+        "ev_loss_bb": 1.61865234375,
+        "ev_loss_pct_pot": 7.707868303571429,
+        "grade": "Mistake",
+        "mix": [
+          0.0,
+          0.4588387906551361,
+          0.5411612391471863
+        ]
+      },
+      "board": "2c6dQd",
+      "categories_off": 3,
+      "ev_loss_error_pct_pot": 7.4677734375,
+      "flop_line": "Check",
+      "hand": "6s6h",
+      "hand_reach": 0.00232000018975595,
+      "ip": "CO",
+      "line_reach": 0.34892882490341215,
+      "oop": "SB",
+      "pot_bb": 21.0,
+      "preflop": "F-F-R-F-R-F-C",
+      "reference": {
+        "best": "Bet 6.9bb",
+        "ev_bb": [
+          35.56071090698242,
+          35.61112976074219,
+          35.610233306884766
+        ],
+        "ev_loss_bb": 0.050419921875,
+        "ev_loss_pct_pot": 0.24009486607142858,
+        "grade": "Best",
+        "mix": [
+          0.0,
+          0.99951171875,
+          0.0004882887005805969
+        ]
+      },
+      "spot": "3BP-14",
+      "suit_variants_equally_far_off": 3,
+      "to_act": "CO"
+    },
+    {
+      "action": "Raise to 20.8bb",
+      "actions": [
+        "Fold",
+        "Call",
+        "Raise to 20.8bb"
+      ],
+      "app": {
+        "best": "Call",
+        "ev_bb": [
+          0.0,
+          16.772157669067383,
+          14.750629425048828
+        ],
+        "ev_loss_bb": 2.021527099609375,
+        "ev_loss_pct_pot": 7.2378342270296265,
+        "grade": "Mistake",
+        "mix": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "board": "7c8c9c",
+      "categories_off": 3,
+      "ev_loss_error_pct_pot": 7.2378342270296265,
+      "flop_line": "Bet 6.9bb",
+      "hand": "AcQd",
+      "hand_reach": 0.0008876299181395355,
+      "ip": "BTN",
+      "line_reach": 0.24233629335713777,
+      "oop": "SB",
+      "pot_bb": 27.93,
+      "preflop": "F-F-F-R-R-F-C",
+      "reference": {
+        "best": "Raise to 20.8bb",
+        "ev_bb": [
+          0.0,
+          17.843996047973633,
+          17.843996047973633
+        ],
+        "ev_loss_bb": 0.0,
+        "ev_loss_pct_pot": 0.0,
+        "grade": "Best",
+        "mix": [
+          0.0,
+          0.9972838759422302,
+          0.0027161058969795704
+        ]
+      },
+      "spot": "3BP-21",
+      "suit_variants_equally_far_off": 3,
+      "to_act": "BTN"
+    },
+    {
+      "action": "Bet 4.1bb",
+      "actions": [
+        "Check",
+        "Bet 1.8bb",
+        "Bet 4.1bb"
+      ],
+      "app": {
+        "best": "Check",
+        "ev_bb": [
+          1.018692970275879,
+          0.9918482899665833,
+          1.008582592010498
+        ],
+        "ev_loss_bb": 0.010110321044921875,
+        "ev_loss_pct_pot": 0.18382401899857956,
+        "grade": "Best",
+        "mix": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "board": "8cTdJh",
+      "categories_off": 3,
+      "ev_loss_error_pct_pot": -6.437208695845171,
+      "flop_line": "(first to act)",
+      "hand": "KhTs",
+      "hand_reach": 0.002966122612219418,
+      "ip": "CO",
+      "line_reach": 1.0,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "preflop": "F-F-R-F-F-C",
+      "reference": {
+        "best": "Check",
+        "ev_bb": [
+          0.8629681468009949,
+          0.7604301571846008,
+          0.4988113343715668
+        ],
+        "ev_loss_bb": 0.36415679931640627,
+        "ev_loss_pct_pot": 6.62103271484375,
+        "grade": "Mistake",
+        "mix": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "spot": "SRP-05",
+      "suit_variants_equally_far_off": 9,
+      "to_act": "BB"
+    },
+    {
+      "action": "Fold",
+      "actions": [
+        "Fold",
+        "Call",
+        "All-in 97.5bb"
+      ],
+      "app": {
+        "best": "Call",
+        "ev_bb": [
+          0.0,
+          0.08853454887866974,
+          -2.747251033782959
+        ],
+        "ev_loss_bb": 0.0885345458984375,
+        "ev_loss_pct_pot": 0.40206424113731837,
+        "grade": "Best",
+        "mix": [
+          0.09221027046442032,
+          0.9077897071838379,
+          0.0
+        ]
+      },
+      "board": "2cTdJc",
+      "categories_off": 3,
+      "ev_loss_error_pct_pot": -6.2822776745927,
+      "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb",
+      "hand": "AcJh",
+      "hand_reach": 0.00020483540283218344,
+      "ip": "HJ",
+      "line_reach": 0.05190115422085329,
+      "oop": "BB",
+      "pot_bb": 22.02,
+      "preflop": "F-R-F-F-F-C",
+      "reference": {
+        "best": "Call",
+        "ev_bb": [
+          0.0,
+          1.4718921184539795,
+          -1.003981351852417
+        ],
+        "ev_loss_bb": 1.47189208984375,
+        "ev_loss_pct_pot": 6.684341915730018,
+        "grade": "Mistake",
+        "mix": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "spot": "SRP-18",
+      "suit_variants_equally_far_off": 3,
+      "to_act": "HJ"
+    },
+    {
+      "action": "Bet 1.8bb",
+      "actions": [
+        "Check",
+        "Bet 1.8bb",
+        "Bet 4.1bb"
+      ],
+      "app": {
+        "best": "Check",
+        "ev_bb": [
+          11.6865234375,
+          11.68114948272705,
+          11.677790641784668
+        ],
+        "ev_loss_bb": 0.00537353515625,
+        "ev_loss_pct_pot": 0.09770063920454546,
+        "grade": "Best",
+        "mix": [
+          0.9984130859375,
+          0.0006256103515625,
+          0.0009613037109375
+        ]
+      },
+      "board": "8cTdJh",
+      "categories_off": 3,
+      "ev_loss_error_pct_pot": -6.177490234375,
+      "flop_line": "(first to act)",
+      "hand": "9c7c",
+      "hand_reach": 0.0030788164485618407,
+      "ip": "CO",
+      "line_reach": 1.0,
+      "oop": "BB",
+      "pot_bb": 5.5,
+      "preflop": "F-F-R-F-F-C",
+      "reference": {
+        "best": "Check",
+        "ev_bb": [
+          13.844765663146973,
+          13.499629974365234,
+          13.410601615905762
+        ],
+        "ev_loss_bb": 0.345135498046875,
+        "ev_loss_pct_pot": 6.275190873579546,
+        "grade": "Mistake",
+        "mix": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "spot": "SRP-05",
+      "suit_variants_equally_far_off": 4,
+      "to_act": "BB"
+    }
+  ]
+}

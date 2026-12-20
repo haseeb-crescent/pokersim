@@ -1,0 +1,11 @@
+pot_type,weighting,spots,grades,identical_pct,one_off_pct,two_plus_off_pct
+SRP,unweighted,32,302824,85.639,11.042,3.319
+SRP,reach_weighted,32,302824,89.579,10.206,0.215
+3BP,unweighted,24,138952,81.852,14.871,3.277
+3BP,reach_weighted,24,138952,82.856,16.727,0.417
+4BP,unweighted,12,35528,79.892,14.071,6.037
+4BP,reach_weighted,12,35528,80.744,17.877,1.379
+Limped,unweighted,12,264002,85.818,12.010,2.172
+Limped,reach_weighted,12,264002,87.401,11.695,0.904
+All,unweighted,80,741306,84.717,12.250,3.033
+All,reach_weighted,80,741306,86.006,13.460,0.534

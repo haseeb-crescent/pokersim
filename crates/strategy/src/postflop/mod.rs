@@ -3,6 +3,7 @@
 pub mod cache;
 pub mod grids;
 pub mod hand;
+pub mod library;
 pub mod locked;
 pub mod spot;
 pub mod worker;
