@@ -11,6 +11,11 @@
 //! nodes line up one to one. A control solves the same spots with the live tree to 0.05%, which
 //! shows how far grades move from leftover solver error alone.
 //!
+//! Question 4: in the live solve, a hand that took an action the solver never takes with it has
+//! zero reach, and so no EVs, for the rest of the flop. On the spots with the most such
+//! decisions, each line is re-solved with the coach's tremble (`tremble_locks` on the live
+//! solve, to 0.1% of pot), and the decisions are graded from that.
+//!
 //! Spots are a fixed sample of the pre-solve priority list (`strategy::postflop::library`): per
 //! pot type, systematic sampling down the list with probability proportional to line reach x
 //! flop frequency. Taking the head of the list instead would give only low rainbow boards, since
@@ -19,7 +24,7 @@
 //! Solves go to `data/cache/measurements/<kind>` (not committed) and are skipped when present, so
 //! the run can be stopped and restarted.
 //!
-//! usage: measure_grades plan | solve [live|precise|rich|tight ...] [--mem-gb G] [--only ID,ID] | report
+//! usage: measure_grades plan | solve [live|precise|rich|tight|tremble ...] [--mem-gb G] [--only ID,ID] | report | report-tremble
 use engine::card::*;
 use engine::Range;
 use postflop_solver as ps;
@@ -29,7 +34,9 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use strategy::coach::grade::label_from_ev;
+use strategy::postflop::hand::FLOOR;
 use strategy::postflop::library::{flops, jobs, lines};
+use strategy::postflop::locked::tremble_locks;
 use strategy::postflop::*;
 use strategy::preflop::charts::Charts;
 use strategy::preflop::game::*;
@@ -39,6 +46,8 @@ use strategy::preflop::game::*;
 const PLAN: [(&str, usize, f64); 4] = [("SRP", 32, 0.002), ("3BP", 24, 0.002), ("4BP", 12, 0.0005), ("Limped", 12, 0.002)];
 /// spots per pot type that also get the rich tree and the control
 const RICH: [(&str, usize); 2] = [("SRP", 10), ("3BP", 10)];
+/// spots re-solved with the tremble: those with the most zero-reach hand decisions
+const TREMBLE_SPOTS: usize = 10;
 const PRECISE: SolveTargets = SolveTargets { target_pct: 0.1, max_secs: 600.0, background: false };
 const RICH_TARGET: SolveTargets = SolveTargets { target_pct: 0.1, max_secs: 4.0 * 3600.0, background: false };
 const TIGHT: SolveTargets = SolveTargets { target_pct: 0.05, max_secs: 3600.0, background: false };
@@ -173,6 +182,10 @@ fn cache_dir(root: &Path, kind: &str) -> PathBuf {
 
 fn solve(root: &Path, spots: &[MSpot], kinds: &[String], mem_gb: f64) -> anyhow::Result<()> {
     for kind in kinds {
+        if kind == "tremble" {
+            solve_tremble(root, spots)?;
+            continue;
+        }
         let cache = Arc::new(SolveCache::new(cache_dir(root, kind)));
         let todo: Vec<&MSpot> = spots.iter().filter(|s| s.rich || kind == "live" || kind == "precise").collect();
         let t0 = Instant::now();
@@ -206,6 +219,91 @@ fn solve(root: &Path, spots: &[MSpot], kinds: &[String], mem_gb: f64) -> anyhow:
                     std::fs::write(cache.dir.join(format!("{key}.failed")), e)?;
                 }
             }
+        }
+    }
+    Ok(())
+}
+
+type Line = Vec<LineAction>;
+/// Hands with no reach at one flop decision, and the line to it.
+type ZeroReach = (Line, Vec<(Card, Card)>);
+
+fn line_text(line: &[LineAction]) -> String {
+    line.iter().map(|x| x.label()).collect::<Vec<_>>().join(", ")
+}
+
+/// Every flop decision of a solve.
+fn flop_nodes(spot: &Spot) -> Result<Vec<(Line, NodeView)>, String> {
+    let mut out = Vec::new();
+    let mut stack: Vec<Line> = vec![vec![]];
+    while let Some(line) = stack.pop() {
+        let v = spot.node(&line, false)?;
+        if v.terminal || v.chance {
+            continue;
+        }
+        stack.extend(v.actions.iter().map(|a| [line.clone(), vec![a.action]].concat()));
+        out.push((line, v));
+    }
+    Ok(out)
+}
+
+/// The decisions where hands have own reach exactly zero (opponent present): what question 1
+/// counts as `hand_decisions_own_reach_zero_in_app_solve`.
+fn zero_reach(live: &Spot) -> Result<Vec<ZeroReach>, String> {
+    let mut out = Vec::new();
+    for (line, v) in flop_nodes(live)? {
+        let hands: Vec<(Card, Card)> = v.hands[v.player].iter().zip(&v.weights[v.player]).filter(|(_, &w)| w == 0.0).map(|(&h, _)| h).collect();
+        if !hands.is_empty() && v.weights[v.player ^ 1].iter().any(|&w| w > 0.0) {
+            out.push((line, hands));
+        }
+    }
+    Ok(out)
+}
+
+/// Hand decisions that do have own reach but still no EV, because no opponent hand that fits
+/// with them reaches the node. Question 1 does not count these, and the tremble, which is on the
+/// hero's play only, does not help them.
+fn no_opponent(live: &Spot) -> Result<usize, String> {
+    let count = |v: &NodeView| v.hands[v.player].iter().zip(&v.weights[v.player]).filter(|(&h, &w)| w > 0.0 && !v.has_ev(h)).count();
+    Ok(flop_nodes(live)?.iter().map(|(_, v)| count(v)).sum())
+}
+
+/// The spots with the most zero-reach hand decisions, most first, with their live solves.
+fn tremble_spots<'a>(root: &Path, spots: &'a [MSpot]) -> anyhow::Result<Vec<(&'a MSpot, Arc<Spot>, Vec<ZeroReach>)>> {
+    let cache = Arc::new(SolveCache::new(cache_dir(root, "live")));
+    let mut v = Vec::new();
+    for s in spots {
+        anyhow::ensure!(cache.contains(&s.spec.permuted(s.spec.canonical_perm()).key()), "{}: no live solve, run `solve live` first", s.name());
+        let live = Spot::start(s.spec.clone(), cache.clone(), PRECISE);
+        let zero = zero_reach(&live).map_err(|e| anyhow::anyhow!("{}: {e}", s.name()))?;
+        v.push((s, live, zero));
+    }
+    v.sort_by_key(|x| std::cmp::Reverse(x.2.iter().map(|z| z.1.len()).sum::<usize>()));
+    v.truncate(TREMBLE_SPOTS);
+    Ok(v)
+}
+
+/// The spec the coach re-solves when a hand has zero reach after `line`. Lines on which the
+/// player to act took the same earlier actions share one.
+fn tremble_spec(live: &Spot, line: &[LineAction]) -> Result<SpotSpec, String> {
+    let player = live.node(line, false)?.player;
+    Ok(SpotSpec { locks: tremble_locks(live, line, player, FLOOR)?, ..live.spec.clone() })
+}
+
+fn solve_tremble(root: &Path, spots: &[MSpot]) -> anyhow::Result<()> {
+    let cache = Arc::new(SolveCache::new(cache_dir(root, "tremble")));
+    let t0 = Instant::now();
+    for (s, live, zero) in tremble_spots(root, spots)? {
+        println!("== tremble: {}, {} zero-reach hand decisions on {} lines (unix {})", s.name(), zero.iter().map(|z| z.1.len()).sum::<usize>(), zero.len(), now());
+        for (line, hands) in &zero {
+            let err = |e: String| anyhow::anyhow!("{} after {}: {e}", s.name(), line_text(line));
+            let spot = Spot::start(tremble_spec(&live, line).map_err(err)?, cache.clone(), PRECISE);
+            let st = spot.wait_final(Duration::from_secs(8 * 3600));
+            if let Some(e) = st.error {
+                return Err(err(e));
+            }
+            let done = if st.from_cache { " (cached)" } else { "" };
+            println!("  {:<44} {:>5} hands {:>6.1}s {:>4} it {:.3}% pot{done} | {:.2} h elapsed", line_text(line), hands.len(), st.elapsed_ms as f64 / 1000.0, st.iterations, st.exploitability_pct, t0.elapsed().as_secs_f64() / 3600.0);
         }
     }
     Ok(())
@@ -524,6 +622,105 @@ fn comparison(root: &Path, spots: &[MSpot], ka: &str, kb: &str) -> anyhow::Resul
     }))
 }
 
+/// Grades of zero-reach decisions from the trembled solves. A hand decision has one grade per
+/// legal action; without the tremble each of them is Best.
+#[derive(Default)]
+struct Trembled {
+    decisions: usize,
+    with_ev: usize,
+    /// decisions still without EVs although the tremble gives the hand reach: in the trembled
+    /// solve no opponent hand that fits with it gets here
+    no_opponent: usize,
+    grades: [usize; 5],
+    /// decisions by the grade of their worst action
+    worst: [usize; 5],
+    /// decisions that do have reach in the precise solve of question 1, and how their grades
+    /// there compare: identical, one category off, two or more off
+    in_precise: usize,
+    vs_precise: [usize; 3],
+}
+
+impl Trembled {
+    fn add(&mut self, o: &Trembled) {
+        self.decisions += o.decisions;
+        self.with_ev += o.with_ev;
+        self.no_opponent += o.no_opponent;
+        self.in_precise += o.in_precise;
+        for k in 0..5 {
+            self.grades[k] += o.grades[k];
+            self.worst[k] += o.worst[k];
+        }
+        for k in 0..3 {
+            self.vs_precise[k] += o.vs_precise[k];
+        }
+    }
+
+    fn json(&self) -> Value {
+        let by = |c: &[usize; 5]| Value::Object(GRADES.iter().zip(c).map(|(g, n)| (g.to_string(), json!(n))).collect());
+        json!({
+            "zero_reach_hand_decisions": self.decisions, "with_real_evs": self.with_ev,
+            "without_ev_for_lack_of_opponent_reach": self.no_opponent,
+            "grades_by_category": by(&self.grades), "decisions_by_grade_of_worst_action": by(&self.worst),
+            "check_against_precise_solve": {"hand_decisions_it_reaches": self.in_precise, "grades_identical": self.vs_precise[0], "grades_one_off": self.vs_precise[1], "grades_two_plus_off": self.vs_precise[2]},
+        })
+    }
+}
+
+fn tremble_report(root: &Path, spots: &[MSpot]) -> anyhow::Result<Value> {
+    let load = |kind: &str, spec: SpotSpec, what: &str| -> anyhow::Result<Arc<Spot>> {
+        let cache = Arc::new(SolveCache::new(cache_dir(root, kind)));
+        anyhow::ensure!(cache.contains(&spec.permuted(spec.canonical_perm()).key()), "{what}: not solved, run `solve {kind}` first");
+        Ok(Spot::start(spec, cache, PRECISE))
+    };
+    let mut without_opponent = 0;
+    for s in spots {
+        without_opponent += no_opponent(&*load("live", s.spec.clone(), &s.name())?).map_err(|e| anyhow::anyhow!("{}: {e}", s.name()))?;
+    }
+    let mut all = Trembled::default();
+    let mut per_spot = Vec::new();
+    for (s, live, zero) in tremble_spots(root, spots)? {
+        let precise = load("precise", s.spec.clone(), &s.name())?;
+        let mut sum = Trembled::default();
+        let mut solves = serde_json::Map::new();
+        let mut per_line = Vec::new();
+        for (line, hands) in &zero {
+            let what = format!("{} after {}", s.name(), line_text(line));
+            let err = |e: String| anyhow::anyhow!("{what}: {e}");
+            let spot = load("tremble", tremble_spec(&live, line).map_err(err)?, &what)?;
+            solves.insert(spot.key.clone(), status_json(&spot.status()));
+            let (v, p) = (spot.node(line, false).map_err(err)?, precise.node(line, false).map_err(err)?);
+            let has_reach = |h: (Card, Card)| v.hand_index(v.player, h).is_some_and(|i| v.weights[v.player][i] > 0.0);
+            let no_opponent = hands.iter().filter(|&&h| !v.has_ev(h) && has_reach(h)).count();
+            let mut t = Trembled { decisions: hands.len(), no_opponent, ..Default::default() };
+            for &h in hands.iter().filter(|&&h| v.has_ev(h)) {
+                let g = grade_hand(&v, h).grade;
+                t.with_ev += 1;
+                g.iter().for_each(|&k| t.grades[k] += 1);
+                t.worst[*g.iter().max().unwrap()] += 1;
+                if p.has_ev(h) {
+                    t.in_precise += 1;
+                    g.iter().zip(grade_hand(&p, h).grade).for_each(|(&a, b)| t.vs_precise[a.abs_diff(b).min(2)] += 1);
+                }
+            }
+            sum.add(&t);
+            per_line.push(json!({"flop_line": line_text(line), "to_act": POS[s.seats[v.player]], "solve": spot.key, "result": t.json()}));
+        }
+        all.add(&sum);
+        per_spot.push(json!({
+            "spot": s.id, "oop": POS[s.seats[0]], "ip": POS[s.seats[1]], "preflop": s.key, "board": cards_to_string(&s.spec.board),
+            "result": sum.json(), "lines": per_line, "solves": solves,
+        }));
+    }
+    Ok(json!({"tremble_on": "live", "epsilon": FLOOR, "target_pct": PRECISE.target_pct, "overall": all.json(), "spots": per_spot,
+        "hand_decisions_without_ev_for_lack_of_opponent_reach": {"measured_spots": spots.len(), "hand_decisions": without_opponent}}))
+}
+
+fn save_tremble(root: &Path, spots: &[MSpot]) -> anyhow::Result<Value> {
+    let v = tremble_report(root, spots)?;
+    std::fs::write(root.join("data/measurements/q4_tremble.json"), serde_json::to_string_pretty(&v)? + "\n")?;
+    Ok(v)
+}
+
 fn report(root: &Path, spots: &[MSpot]) -> anyhow::Result<()> {
     let out = root.join("data/measurements");
     std::fs::create_dir_all(&out)?;
@@ -547,6 +744,7 @@ fn report(root: &Path, spots: &[MSpot]) -> anyhow::Result<()> {
     save("q2_coarse_vs_rich.json", &comparison(root, spots, "precise", "rich")?)?;
     save("q2_control_precise_vs_tight.json", &comparison(root, spots, "precise", "tight")?)?;
     save("q2_live_vs_rich.json", &comparison(root, spots, "live", "rich")?)?;
+    save_tremble(root, spots)?;
     println!("wrote {}", out.display());
     Ok(())
 }
@@ -573,10 +771,14 @@ fn main() -> anyhow::Result<()> {
         Some("solve") => {
             let mem_gb = args.iter().position(|a| a == "--mem-gb").map_or(40.0, |i| args[i + 1].parse().unwrap());
             let kinds: Vec<String> = args[1..].iter().take_while(|a| !a.starts_with("--")).cloned().collect();
-            let kinds = if kinds.is_empty() { ["live", "precise", "rich", "tight"].map(String::from).to_vec() } else { kinds };
+            let kinds = if kinds.is_empty() { ["live", "precise", "rich", "tight", "tremble"].map(String::from).to_vec() } else { kinds };
             solve(&root, &spots, &kinds, mem_gb)
         }
         Some("report") => report(&root, &spots),
-        _ => anyhow::bail!("usage: measure_grades plan | solve [live|precise|rich|tight ...] [--mem-gb G] [--only ID,ID] | report"),
+        Some("report-tremble") => {
+            println!("{:#}", save_tremble(&root, &spots)?["overall"]);
+            Ok(())
+        }
+        _ => anyhow::bail!("usage: measure_grades plan | solve [live|precise|rich|tight|tremble ...] [--mem-gb G] [--only ID,ID] | report | report-tremble"),
     }
 }

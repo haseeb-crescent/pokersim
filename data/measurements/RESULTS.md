@@ -1,13 +1,13 @@
 # What the grades depend on
 
-Measured on 18-19 December 2026 on an Apple M5 Max. Every number is a count over the spots listed at the end. Nothing is extrapolated to other spots.
+Measured on 18-19 December 2026 (section 4: 20 December) on an Apple M5 Max. Every number is a count over the spots listed at the end. Nothing is extrapolated to other spots.
 
 ## Results that contradict the report
 
 1. **The −0.270 bb/hand is not "rake plus value the formula fails to hand back".** Rake alone is 0.365 bb/hand, more than the whole gap. The flop formula hands back 0.104 bb/hand *more* than the solver says the players keep, which hides part of the rake.
-2. **One bet size on later streets is not free.** [`docs/SOLVER.md`](../../docs/SOLVER.md) says "one size each is enough". With the turn and river menus of the re-solves, 11.6% of reach-weighted flop grades change, against 1.4% when the same tree is only solved more tightly. Nearly all move by one category (0.76% move two or more).
+2. **One bet size on later streets is not free.** [`docs/SOLVER.md`](../../docs/SOLVER.md) said "one size each is enough", and now gives these figures instead. With the turn and river menus of the re-solves, 11.6% of reach-weighted flop grades change, against 1.4% when the same tree is only solved more tightly. Nearly all move by one category (0.76% move two or more).
 3. **About one grade in seven changes with a more precise solve.** Reach-weighted, 14.0% of grades differ, 0.53% by two or more categories. The live grade is the harsher one in 11.7% of grades and the milder one in 2.3%.
-4. **The coach grades every action "Best" when the solver never gets there with your hand.** This covers 51,837 of 349,845 hand decisions (14.8%). The solver library returns an EV of 0 for every action of a hand whose own reach is exactly zero, so the EV loss is 0. The grade is then "Best" even for a call the solver would never make. These decisions are not in the agreement figures below. The bug is not fixed here, because this work only measures.
+4. **The coach graded every action "Best" when the solver never gets there with your hand.** This covers 51,837 of 349,845 hand decisions (14.8%). The solver library returns an EV of 0 for every action of a hand whose own reach is exactly zero, so the EV loss was 0. The grade was then "Best" even for a call the solver would never make. These decisions are not in the agreement figures below. The coach now re-solves the street for them, and returns "Unsolved" where that gives no EV either: see [section 4](#4-what-do-decisions-after-a-deviation-grade-as).
 
 What holds up: the action the live solve ranks best costs 0.5% of the pot or more in only 0.17% of reach-weighted decisions, by the precise solve. Counting every hand and line equally, however rare, it is 9.3%.
 
@@ -215,22 +215,61 @@ Rake exceeds 5% of the flop pot because the rake is taken from the final pot, af
 - Three-way flop pots use the heads-up rake share of their pot type, because the solver is heads-up only. They carry 0.0075 bb/hand of (b).
 - **Cross-check:** the rake shares from the 80 precise solves of question 1 (live tree, other spots and flops) give (b) = 0.358 and (c) = −0.101. The conclusion is the same.
 
+## 4. What do decisions after a deviation grade as?
+
+**From real EVs in 12,110 of 13,261 cases (91.3%), and mostly not as "Best".** Before, every action in all of them was "Best". Now 42.4% of the grades are "Blunder", and 93.8% of the decisions have at least one action that is. The other 1,151 decisions (8.7%) still have no EV and come back as "Unsolved".
+
+These are decisions the solver never reaches with that hand, because there is an earlier action on the street that it never takes with it. For them the coach now re-solves the street with a tremble: each earlier decision of the player is locked to the solve's own strategy `s`, moved toward the action taken, `(1 - 0.002) * s + 0.002 * e_taken`, for every hand.
+
+**What it rests on:** the 10 measured spots with the most such decisions: Limped-11, SRP-12, Limped-09, Limped-07, SRP-11, SRP-01, SRP-07, SRP-10, SRP-21 and SRP-08. They hold 13,261 of the 51,837, on 77 lines. Lines that share the player's earlier actions share a solve, so 75 trembled solves cover them. The locks come from the live solves, the ones the 51,837 is counted in. The trembled solves ran to the precise setting, 0.1% of pot.
+
+| | Best | Correct | Inaccuracy | Mistake | Blunder | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Grades (one per action) | 12,871 (43.1%) | 616 (2.1%) | 1,157 (3.9%) | 2,573 (8.6%) | 12,677 (42.4%) | 29,894 |
+| Decisions, by their worst action | 55 (0.5%) | 95 (0.8%) | 168 (1.4%) | 429 (3.5%) | 11,363 (93.8%) | 12,110 |
+
+Each decision has a best action, which is always "Best". That is 12,110 of the 12,871 "Best" grades, so only 761 other actions got one.
+
+Grades per spot:
+
+| Spot | Players | Flop | Lines | Solves | Decisions | Real EVs | Best | Correct | Inaccuracy | Mistake | Blunder |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Limped-11 | SB vs BB | 8cQdKc | 9 | 8 | 1,853 | 1,449 | 1,548 | 40 | 100 | 95 | 1,626 |
+| SRP-12 | BB vs BTN | TcJdQc | 8 | 8 | 1,414 | 1,374 | 1,480 | 77 | 154 | 332 | 1,469 |
+| Limped-09 | SB vs BB | 5c9dAc | 6 | 6 | 1,413 | 1,109 | 1,205 | 22 | 13 | 35 | 1,228 |
+| Limped-07 | SB vs BB | 3cTdKc | 9 | 8 | 1,388 | 1,097 | 1,176 | 31 | 3 | 58 | 1,179 |
+| SRP-11 | BB vs BTN | 7c8cJd | 7 | 7 | 1,278 | 1,192 | 1,274 | 66 | 170 | 232 | 1,355 |
+| SRP-01 | BB vs BTN | 2c9dTh | 7 | 7 | 1,222 | 1,222 | 1,277 | 69 | 128 | 382 | 1,294 |
+| SRP-07 | BB vs BTN | 2c4dTd | 8 | 8 | 1,206 | 1,206 | 1,259 | 78 | 176 | 367 | 1,149 |
+| SRP-10 | BB vs BTN | 5c8cQd | 8 | 8 | 1,196 | 1,170 | 1,266 | 76 | 140 | 410 | 1,150 |
+| SRP-21 | SB vs BB | TcQdAh | 7 | 7 | 1,154 | 1,154 | 1,201 | 78 | 113 | 276 | 1,150 |
+| SRP-08 | BB vs BTN | 3c4d9c | 8 | 8 | 1,137 | 1,137 | 1,185 | 79 | 160 | 386 | 1,077 |
+
+**The decisions without an EV** are all the decisions on 8 of the 77 lines, each ending in an all-in. The player's hands do reach these points with the tremble, but in the trembled solve the opponent never moves all-in there with any hand, so there is nothing to take an EV against. In a one-off check (not in the JSON), those 8 lines were solved again with the app's own settings, 0.75% of pot or 45 s. That gave real EVs for 353 of the 1,151, so on these lines the app returns "Unsolved" less often than the table suggests.
+
+**Check against the precise solve:** 2,298 of the decisions do have reach and an EV in the precise solve of question 1, which has no tremble. Of their 5,291 grades, 89.7% are identical to the trembled ones, 7.3% are one category off and 3.0% two or more.
+
+**A second gap, not in the 51,837:** in 9,540 more hand decisions over the 80 live solves, the player's hand does reach the decision, but no opponent hand that fits with it does. The library returns 0 for every action there too, so the coach also graded them all "Best". The tremble is on the player's actions only and does not help, so they are now "Unsolved".
+
+Full counts, per line and per solve: [`q4_tremble.json`](q4_tremble.json).
+
 ## How it was measured
 
 - **Spots:** a fixed sample of the pre-solve priority order: for each pot type, systematic sampling down the list with probability proportional to line frequency × flop frequency. Taking the top of the list instead would give only low rainbow boards, because ties are broken by card order.
 - **4-bet spots:** every 4-bet line is rarer than pre-solve's default cut of 0.002, so they come from the same order with the cut lowered to 0.0005.
 - **Pot type** is the number of preflop raises, as the coach counts it. A limp that gets raised is single-raised.
 - **Grading** uses the app's own `label_from_ev` with the inputs the coach passes. On one 3-bet spot, all 1,980 grades and EV losses matched the coach's output exactly.
-- **What is graded:** every flop decision × every hand with nonzero reach in both solves × every legal action. 8,089 hand decisions had reach in the precise solve but none in the live one. They are left out, because the app would grade every action "Best" there.
+- **What is graded:** every flop decision × every hand with nonzero reach in both solves × every legal action. 8,089 hand decisions had reach in the precise solve but none in the live one. They are left out, because the app graded every action "Best" there when this was measured.
 - **Weights:** a hand's reach is its own reach × the opponent's compatible reach in the reference solve. Each spot's weights are divided by its total, so each spot counts equally.
 - **Ranges** are the chart ranges, as pre-solve uses. The app adds the hero's hand at a small weight when it is off-range. Those variants were not measured.
 - **Live solves** ran one at a time, on all cores, with no other solve running. 11 of 12 limped spots hit the 45 s cap, and 10 of them stopped above 0.75% of pot (up to 2.63%). A slower machine would stop earlier and agree less.
+- **Trembled solves** ran on 5 threads (the first 8) or 8 threads (the rest), two or three at a time. The slowest took 504 s and the least exact reached 0.09996% of pot. One had stopped at the 600 s cap at 0.106% on 5 threads, and was solved again on 8.
 - **How exact the truth is:** on the 20 spots of the control, tightening 0.1% to 0.05% changes 1.4% of weighted grades and 7.0% of unweighted ones.
 
 To repeat it (finished solves are skipped, so it can be stopped and restarted):
 
 ```bash
-cargo run --release -p strategy --bin measure_grades -- solve live precise rich tight
+cargo run --release -p strategy --bin measure_grades -- solve live precise rich tight tremble
 cargo run --release -p strategy --bin measure_grades -- report
 cargo run --release -p strategy --bin measure_rake -- solve
 cargo run --release -p strategy --bin measure_rake -- report

@@ -454,7 +454,7 @@ fn grade_postflop(res: &Resources, d: &HeroDecision, hs: &Arc<HandSolve>, ss: &A
             let status = s.wait_final(Duration::from_secs(900));
             let v = s.node(&choice.line, true)?;
             if !v.has_ev(hand) {
-                return Err(if status.finalized { "it still has no EV for your hand" } else { "it did not finish in time" }.into());
+                return Err(if status.finalized { "it then never has your opponent reach this point, so it has no EV for your hand" } else { "it did not finish in time" }.into());
             }
             Ok((s, status, v))
         };
@@ -799,7 +799,7 @@ mod tests {
         let res = resources();
         let hand = four_bet_pot(&[Act::Check, Act::BetTo(3450)]);
         // the BTN never bets 75% with either range; the SB always bets KhTh against the first
-        for (oop, ip, own, reason) in [("JJ,KTs", "32s", false, "given a 0.2% probability failed"), ("JJ,KTs", "55,22", true, "never has your opponent reach this point")] {
+        for (oop, ip, own, reason) in [("JJ,KTs", "32s", false, "given a 0.2% probability failed: it then never has your opponent reach this point"), ("JJ,KTs", "55,22", true, "never has your opponent reach this point")] {
             let hs = solve([engine::Range::parse(oop).unwrap(), engine::Range::parse(ip).unwrap()]);
             let v = hs.current().public.node(&[LineAction::Check, LineAction::Bet(3450)], false).unwrap();
             let hole = (hand.seats[0].hole[0], hand.seats[0].hole[1]);
