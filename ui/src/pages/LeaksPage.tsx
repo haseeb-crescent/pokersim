@@ -22,6 +22,7 @@ interface Exploit {
   hand_no: number
   spot: string
   observed: number
+  shrunk: number | null
   solver: number
   samples: number
   note: string
@@ -98,14 +99,15 @@ export default function LeaksPage() {
       <div className="panel col">
         <h3>What the Hunter exploited</h3>
         {data.hunter.length === 0 ? (
-          <p className="faint small">Nothing yet. Add the Hunter to your lineup; it starts exploiting a spot after about 12–15 observations of you there.</p>
+          <p className="faint small">Nothing yet. The Hunter learns from the first observation. Its adjustments appear here.</p>
         ) : (
           <table>
             <thead>
               <tr>
                 <th>Hand</th>
                 <th>Spot</th>
-                <th>You</th>
+                <th>Raw</th>
+                <th>Shrunk</th>
                 <th>Solver</th>
                 <th>Samples</th>
                 <th>What it did</th>
@@ -117,6 +119,7 @@ export default function LeaksPage() {
                   <td>{e.hand_no}</td>
                   <td className="mono small">{e.spot}</td>
                   <td>{pct(e.observed)}</td>
+                  <td>{e.shrunk == null ? '—' : pct(e.shrunk)}</td>
                   <td>{pct(e.solver)}</td>
                   <td>{e.samples}</td>
                   <td className="small">{e.note}</td>

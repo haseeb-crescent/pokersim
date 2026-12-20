@@ -3,8 +3,8 @@
 //! - Preflop: the chart node for the action so far, the bot's hand class, distorted by its
 //!   profile; sizes scale with the real bet faced.
 //! - Heads-up postflop: the solver strategy for the bot's own hand (see `HandSolve`),
-//!   distorted by its profile; the Hunter swaps in a node-locked best response when it has
-//!   enough data on the hero.
+//!   distorted by its profile; the Hunter swaps in a node-locked best response when an estimated
+//!   hero frequency moves by at least two percentage points.
 //! - Multiway postflop: equity against estimated ranges (chart ranges narrowed by the
 //!   postflop action), pot odds and the profile. No solver.
 

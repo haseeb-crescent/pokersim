@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS exploits (
     hand_no INTEGER,
     spot TEXT,
     observed REAL,
+    shrunk REAL,
     solver REAL,
     samples INTEGER,
     note TEXT
@@ -92,6 +93,10 @@ impl Db {
         }
         let conn = Connection::open(path)?;
         conn.execute_batch(SCHEMA)?;
+        // Legacy exploits have no recorded estimate.
+        if !conn.prepare("SELECT * FROM exploits")?.column_names().contains(&"shrunk") {
+            conn.execute("ALTER TABLE exploits ADD COLUMN shrunk REAL", [])?;
+        }
         Ok(Db { conn: Mutex::new(conn) })
     }
 
@@ -257,8 +262,8 @@ impl Db {
     pub fn add_exploit(&self, session: i64, e: &strategy::bots::hunter::ExploitRecord) {
         let c = self.conn.lock().unwrap();
         c.execute(
-            "INSERT INTO exploits (session_id, hand_no, spot, observed, solver, samples, note) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
-            params![session, e.hand_no as i64, e.spot, e.observed as f64, e.solver as f64, e.samples as i64, e.note],
+            "INSERT INTO exploits (session_id, hand_no, spot, observed, solver, samples, note, shrunk) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+            params![session, e.hand_no as i64, e.spot, e.observed as f64, e.solver, e.samples as i64, e.note, e.shrunk],
         )
         .unwrap();
     }
@@ -266,14 +271,14 @@ impl Db {
     pub fn exploits(&self, session: Option<i64>) -> Vec<Value> {
         let c = self.conn.lock().unwrap();
         let sql = match session {
-            Some(s) => format!("SELECT session_id, hand_no, spot, observed, solver, samples, note FROM exploits WHERE session_id = {s} ORDER BY id"),
-            None => "SELECT session_id, hand_no, spot, observed, solver, samples, note FROM exploits ORDER BY id".to_string(),
+            Some(s) => format!("SELECT session_id, hand_no, spot, observed, solver, samples, note, shrunk FROM exploits WHERE session_id = {s} ORDER BY id"),
+            None => "SELECT session_id, hand_no, spot, observed, solver, samples, note, shrunk FROM exploits ORDER BY id".to_string(),
         };
         let mut st = c.prepare(&sql).unwrap();
         st.query_map([], |r| {
             Ok(serde_json::json!({
                 "session_id": r.get::<_, i64>(0)?, "hand_no": r.get::<_, i64>(1)?, "spot": r.get::<_, String>(2)?,
-                "observed": r.get::<_, f64>(3)?, "solver": r.get::<_, f64>(4)?, "samples": r.get::<_, i64>(5)?, "note": r.get::<_, String>(6)?,
+                "shrunk": r.get::<_, Option<f64>>(7)?, "observed": r.get::<_, f64>(3)?, "solver": r.get::<_, f64>(4)?, "samples": r.get::<_, i64>(5)?, "note": r.get::<_, String>(6)?,
             }))
         })
         .unwrap()
@@ -456,4 +461,30 @@ mod cash_tests {
         assert!(db.cash_state(id).unwrap().2);
         let _ = std::fs::remove_dir_all(&dir);
     }
+}
+
+#[test]
+fn migrates_legacy_exploits_and_round_trips_estimates() {
+    use strategy::bots::hunter::ExploitRecord;
+    let path = std::env::temp_dir().join(format!("pokersim-exploits-{}.sqlite", std::process::id()));
+    {
+        let conn = Connection::open(&path).unwrap();
+        conn.execute_batch(&SCHEMA.replace("    shrunk REAL,", "")).unwrap();
+        conn.execute("INSERT INTO exploits VALUES (1, 42, 1, 'pf:vs3bet', 0.8, 0.55, 20, 'legacy')", []).unwrap();
+    }
+    {
+        let db = Db::open(&path).unwrap();
+        db.add_exploit(42, &ExploitRecord {
+            hand_no: 2,
+            spot: "pf:vs3bet".into(),
+            observed: 0.8,
+            solver: 0.55,
+            shrunk: 0.675,
+            samples: 20,
+            note: "widen".into(),
+        });
+        assert!(db.exploits(None)[0]["shrunk"].is_null());
+        assert_eq!(db.exploits(Some(42))[1]["shrunk"], 0.675);
+    }
+    std::fs::remove_file(path).unwrap();
 }
