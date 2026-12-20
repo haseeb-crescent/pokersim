@@ -12,8 +12,12 @@
 //!   the hero's hand and a bot's variant floors only that bot's own hand, so no strategy a bot
 //!   uses ever depends on cards it cannot see. On the flop, where a variant costs a full flop
 //!   solve, bots instead borrow the strategy of the in-range hand with the closest equity.
+//! - After a deviation: a hand that took an action the solver never takes with it has zero reach
+//!   for the rest of the street, and the solver has no EVs for it. The coach then grades from a
+//!   re-solve in which the player's earlier actions had a small probability (`trembled`).
 
 use super::cache::SolveCache;
+use super::locked::tremble_locks;
 use super::spot::*;
 use super::worker::*;
 use engine::card::*;
@@ -23,7 +27,8 @@ use std::sync::{Arc, Mutex};
 
 /// Weight below which a hand counts as absent from a range.
 pub const ABSENT: f32 = 1e-6;
-/// Floor weight (relative to the largest weight in the range) given to an actual hand.
+/// Floor weight (relative to the largest weight in the range) given to an actual hand, and the
+/// probability a tremble gives to each earlier action of the player being graded.
 pub const FLOOR: f32 = 0.002;
 
 pub struct StreetSolve {
@@ -243,6 +248,20 @@ impl HandSolve {
         // coach-only solves run in the background so they never slow the bots down
         let spot = self.variant(st, spec, viewer == Viewer::Coach);
         SpotChoice { spot, line: line.to_vec(), proxy: None, notes }
+    }
+
+    /// Re-solves `spot` (one of `st`'s solves) with every action `player` took along `line` given
+    /// a probability of at least `FLOOR`, so that each of their hands reaches the end of it.
+    /// Coach only: it runs in the background with the street's own targets. Shared by every
+    /// hand on the line, and cached by its spec like any other solve.
+    pub fn trembled(&self, st: &StreetSolve, spot: &Spot, line: &[LineAction], player: usize) -> Result<Arc<Spot>, String> {
+        let locks = tremble_locks(spot, line, player, FLOOR)?;
+        if locks.is_empty() {
+            return Err("there is no earlier action on this street to give a probability to".into());
+        }
+        let mut spec = spot.spec.clone();
+        spec.locks = locks;
+        Ok(self.variant(st, spec, true))
     }
 
     /// The in-range hand with the closest equity against the opponent's current range.

@@ -173,7 +173,7 @@ pub struct SpotSpec {
     pub rake_cap: f64,
     /// extra lines from the root of this street (real chip amounts)
     pub extra_lines: Vec<Vec<LineAction>>,
-    /// node locks applied before solving (Hunter and exploit view)
+    /// node locks applied before solving (Hunter, exploit view and trembles)
     #[serde(default)]
     pub locks: Vec<LockSpec>,
     /// card removal from players who folded preflop (river re-solves only; see hand.rs)
@@ -313,7 +313,8 @@ impl SpotSpec {
                 h.write(&[a, b]);
                 let n = lock.hands.len();
                 for k in 0..lock.strategy.len() / n.max(1) {
-                    h.write(&((lock.strategy[k * n + i] * 1000.0) as i32).to_le_bytes());
+                    // exact: a tremble moves a strategy by only 0.002
+                    h.write(&lock.strategy[k * n + i].to_bits().to_le_bytes());
                 }
             }
         }
