@@ -4,6 +4,8 @@
 //! - Heads-up postflop: by solver EV for the hero's exact hand, from a solve that contains the
 //!   hero's hand (floored into the range when needed). Off-tree sizes on the turn and river
 //!   are re-solved with the exact size; on the flop they are graded as the nearest size.
+//!   After an action the solver never takes with the hero's hand, it has no EVs for the rest of
+//!   the street: the street is re-solved with a small probability on the hero's earlier actions.
 //!   Against a non-GTO bot an exploit view is added: the bot's profile is node-locked at its
 //!   next decision and the hero's best response is solved.
 //! - Multiway: "unsolved, no grade", with pot odds and equity against estimated ranges.
@@ -21,7 +23,7 @@ use strategy::bots::view::{PublicState, POS_NAMES};
 use strategy::coach::facts::*;
 use strategy::coach::grade::*;
 use strategy::postflop::grids::grids;
-use strategy::postflop::hand::{HandSolve, StreetSolve, Viewer};
+use strategy::postflop::hand::{HandSolve, StreetSolve, Viewer, FLOOR};
 use strategy::postflop::locked::lock_profile;
 use strategy::postflop::*;
 use strategy::preflop::charts::Charts;
@@ -405,7 +407,7 @@ fn grade_postflop(res: &Resources, d: &HeroDecision, hs: &Arc<HandSolve>, ss: &A
     let hand = (d.hole[0], d.hole[1]);
     let line = st.street_line(st.street);
     let mut choice = hs.spot_for_street(ss, Viewer::Coach, hero_player, hand, &line);
-    let status = choice.spot.wait_final(Duration::from_secs(900));
+    let mut status = choice.spot.wait_final(Duration::from_secs(900));
     let mut view = choice.spot.node(&choice.line, true)?;
     if view.player != hero_player || view.terminal || view.chance {
         return Err("solver node does not match the decision".into());
@@ -434,18 +436,38 @@ fn grade_postflop(res: &Resources, d: &HeroDecision, hs: &Arc<HandSolve>, ss: &A
             }
         }
     }
-    let mix = view.hand_strategy(hand).ok_or("hand not in the solve")?;
-    let evs = view.hand_ev(hand);
+    let hand_i = view.hand_index(hero_player, hand).ok_or("hand not in the solve")?;
     let labels: Vec<String> = view.actions.iter().map(|a| a.label.clone()).collect();
     let actions_ps: Vec<postflop_solver::Action> = view.actions.iter().map(|a| a.action.to_ps()).collect();
     let (ci, used) = match_action(&actions_ps, chosen, view.pot).ok_or("could not map your action")?;
     if used != chosen {
         notes.push(format!("{} is not in the flop tree; graded as the nearest size, {}", chosen.label(), used.label()));
     }
-    let range_freq = view.range_frequencies();
+    // the Hunter's baseline is the untrembled solve, the one it locks its own adjustments into
     if let Some(model) = hunter {
-        model.observe_postflop(st, d.hero_seat, d.act, &view, &range_freq);
+        model.observe_postflop(st, d.hero_seat, d.act, &view, &view.range_frequencies());
     }
+    // an earlier action the solver never takes with this hand leaves it without EVs here
+    if view.weights[hero_player][hand_i] == 0.0 {
+        let trembled = || -> Result<_, String> {
+            let s = hs.trembled(ss, &choice.spot, &choice.line, hero_player)?;
+            let status = s.wait_final(Duration::from_secs(900));
+            let v = s.node(&choice.line, true)?;
+            if !v.has_ev(hand) {
+                return Err(if status.finalized { "it then never has your opponent reach this point, so it has no EV for your hand" } else { "it did not finish in time" }.into());
+            }
+            Ok((s, status, v))
+        };
+        let pct = 100.0 * FLOOR;
+        (choice.spot, status, view) =
+            trembled().map_err(|e| format!("it never reaches this point with your hand, and re-solving the street with your earlier action given a {pct:.1}% probability failed: {e}"))?;
+        notes.push(format!("the solver never reaches this point with your hand, so the street was re-solved with your earlier action given a {pct:.1}% probability"));
+    } else if status.finalized && !view.has_ev(hand) {
+        return Err("it never has your opponent reach this point, so it has no EV for your hand".into());
+    }
+    let mix = view.hand_strategy(hand).ok_or("hand not in the solve")?;
+    let evs = view.hand_ev(hand);
+    let range_freq = view.range_frequencies();
     let top_freq = (0..mix.len()).max_by(|&a, &b| mix[a].partial_cmp(&mix[b]).unwrap()).unwrap();
     let (best, ev_loss) = match &evs {
         Some(e) => {
@@ -543,7 +565,8 @@ fn exploit_view(spot: &Arc<Spot>, line: &[LineAction], view: &NodeView, hero_pla
         return None;
     }
     let mut spec = spot.spec.clone();
-    spec.locks = locks;
+    // keeps the tremble, if `spot` has one: without it the hero's hand has no EV here
+    spec.locks.extend(locks);
     let targets = match spec.preset {
         TreePreset::Flop => SolveTargets { target_pct: 1.5, max_secs: 30.0, background: true },
         TreePreset::Turn => SolveTargets { target_pct: 0.5, max_secs: 10.0, background: true },
@@ -552,6 +575,9 @@ fn exploit_view(spot: &Arc<Spot>, line: &[LineAction], view: &NodeView, hero_pla
     let s = Spot::start(spec, Arc::new(SolveCache::disabled()), targets);
     s.wait_final(Duration::from_secs(600));
     let v = s.node(line, false).ok()?;
+    if !v.has_ev(hand) {
+        return None;
+    }
     let mix = v.hand_strategy(hand)?;
     let evs = v.hand_ev(hand)?;
     let labels: Vec<String> = v.actions.iter().map(|a| a.label.clone()).collect();
@@ -636,4 +662,152 @@ fn unsolved(d: &HeroDecision, reason: &str) -> Value {
     let mut v = serde_json::to_value(&g).unwrap();
     v["unsolved_reason"] = json!(reason_text);
     v
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use strategy::bots::profile::by_id;
+
+    fn resources() -> Resources {
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..").canonicalize().unwrap();
+        Resources::load(root).unwrap()
+    }
+
+    /// The hero (seat 0, SB) holds KhTh and calls a BTN 4-bet: 46bb in the pot, 77.5bb behind.
+    /// `line` is then played on 6c8cJd, and after a check-check (4) on the 2s turn.
+    fn four_bet_pot(line: &[Act]) -> Hand {
+        let hole = cards_from_str("KhTh").unwrap();
+        let board = cards_from_str("6c8cJd2s").unwrap();
+        let mut rest = (0..52).filter(|c| !hole.contains(c) && !board.contains(c));
+        let mut deck = vec![hole[0]];
+        deck.extend(rest.by_ref().take(5));
+        deck.push(hole[1]);
+        deck.extend(rest.by_ref().take(5 + 1)); // and a burn card
+        deck.extend(&board[..3]);
+        deck.extend(rest.by_ref().take(1));
+        deck.push(board[3]);
+        deck.extend(rest);
+        let mut h = Hand::start(TableConfig::six_max(), &[Some(10_000); 6], 5, deck);
+        let pre = [Act::Fold, Act::Fold, Act::Fold, Act::BetTo(250), Act::BetTo(1000), Act::Fold, Act::BetTo(2250), Act::Call];
+        for a in pre.iter().chain(line) {
+            let seat = h.to_act.unwrap();
+            h.apply(seat, *a).unwrap();
+        }
+        assert_eq!(h.to_act, Some(0));
+        h
+    }
+
+    fn solve(ranges: [engine::Range; 2]) -> Arc<HandSolve> {
+        let board = cards_from_str("6c8cJd").unwrap();
+        let hs = HandSolve::start_flop([0, 5], board, ranges, 4600, 7750, 10_000, Arc::new(SolveCache::disabled()), (0.05, 300.0), vec![]);
+        hs.current().public.wait_final(Duration::from_secs(60));
+        Arc::new(hs)
+    }
+
+    fn chart_ranges(res: &Resources) -> [engine::Range; 2] {
+        // SB and BTN after BTN open, SB 3-bet, BTN 4-bet, SB call
+        [4, 3].map(|pos| engine::Range::from_grid(&res.charts.range_along("F-F-F-R-R-F-R-C", pos)))
+    }
+
+    fn decision(res: &Resources, hand: &Hand, hs: &Arc<HandSolve>, act: Act) -> HeroDecision {
+        let public = PublicState::from_hand(hand);
+        HeroDecision {
+            hand_id: 1,
+            index: 0,
+            hero_seat: 0,
+            hole: hand.seats[0].hole,
+            act,
+            hand_solve: Some(hs.clone()),
+            street_solve: Some(hs.current()),
+            villain: Some((5, by_id("fish").unwrap())),
+            profiles: (0..6).map(|s| if s == 0 { None } else { by_id("fish") }).collect(),
+            charts: res.charts.clone(),
+            chart_depth: 100,
+            eff_bb: 100.0,
+            depth_note: None,
+            public,
+        }
+    }
+
+    /// Grades every action of the hero's decision after `line`, a decision the solver never
+    /// reaches with KhTh, and checks the grades against the trembled solve's own EVs.
+    fn check_deviation(res: &Resources, hs: &Arc<HandSolve>, hand: &Hand, acts: &[Act], blunders: usize) {
+        let hole = (hand.seats[0].hole[0], hand.seats[0].hole[1]);
+        let st = PublicState::from_hand(hand);
+        let line = st.street_line(st.street);
+        let ss = hs.current();
+        ss.public.wait_final(Duration::from_secs(60));
+
+        // the bug: no reach, so an EV of 0 for every action, so every action is Best
+        let base = hs.spot_for_street(&ss, Viewer::Coach, 0, hole, &line).spot;
+        base.wait_final(Duration::from_secs(60));
+        let before = base.node(&line, false).unwrap();
+        assert_eq!(before.weights[0][before.hand_index(0, hole).unwrap()], 0.0, "the solver reaches this decision: no deviation to test");
+        let (ev, mix) = (before.hand_ev(hole).unwrap(), before.hand_strategy(hole).unwrap());
+        assert!(ev.iter().all(|&e| e == 0.0));
+        assert!(mix.iter().all(|&f| label_from_ev(f as f64, false, 0.0, before.pot as f64 / 100.0) == "Best"));
+
+        let trembled = hs.trembled(&ss, &base, &line, 0).unwrap();
+        trembled.wait_final(Duration::from_secs(60));
+        let after = trembled.node(&line, false).unwrap();
+        let ev = after.hand_ev(hole).unwrap();
+        let best = ev.iter().cloned().fold(f32::MIN, f32::max);
+        let mut seen = 0;
+        for &act in acts {
+            let g = grade(res, &decision(res, hand, hs, act), true, None);
+            assert_eq!(g["kind"], "solver", "{g:#}");
+            assert!(g["note"].as_str().unwrap().contains("the solver never reaches this point with your hand, so the street was re-solved with your earlier action given a 0.2% probability"), "{}", g["note"]);
+            let chosen = to_line_action(act, st.legal.as_ref().unwrap());
+            let i = after.actions.iter().position(|a| a.action == chosen).unwrap();
+            let loss = ((best - ev[i]) / after.pot as f32) as f64;
+            println!("{:?} {}: loses {:.1}% of the pot, {}", line, g["chosen"], 100.0 * loss, g["grade"]);
+            assert!((g["ev_loss_bb"].as_f64().unwrap() - loss * after.pot as f64 / 100.0).abs() < 0.01);
+            assert_eq!(g["grade"] == "Blunder", loss >= 0.12, "{g:#}");
+            seen += (g["grade"] == "Blunder") as usize;
+            // where the villain can still act there is an exploit view, with the tremble's real EVs
+            let evs = g["exploit"]["actions"].as_array().map(|x| x.iter().map(|a| a["ev_bb"].as_f64().unwrap()).collect::<Vec<_>>());
+            assert_eq!(evs.is_some(), acts.iter().any(|a| matches!(a, Act::BetTo(_))), "{}", g["exploit"]);
+            assert!(evs.map_or(true, |e| e.iter().any(|&x| x != 0.0)), "{}", g["exploit"]);
+        }
+        assert_eq!(seen, blunders);
+    }
+
+    #[test]
+    fn flop_decision_after_a_deviation_is_graded_from_real_evs() {
+        let res = resources();
+        // the solver never bets a third of the pot with KhTh here; the hero does, and is raised
+        let hand = four_bet_pot(&[Act::BetTo(1518), Act::BetTo(4554)]);
+        let hs = solve(chart_ranges(&res));
+        check_deviation(&res, &hs, &hand, &[Act::Fold, Act::Call, Act::BetTo(7750)], 2);
+    }
+
+    /// The same on the turn, where the deviation is also a bet size the tree does not have.
+    #[test]
+    fn turn_decision_after_an_off_tree_deviation_is_graded_from_real_evs() {
+        let res = resources();
+        let hand = four_bet_pot(&[Act::Check, Act::Check, Act::BetTo(3000), Act::BetTo(7750)]);
+        let hs = solve(chart_ranges(&res));
+        hs.advance(hand.board.clone(), &[LineAction::Check, LineAction::Check], 4600, 7750).unwrap();
+        check_deviation(&res, &hs, &hand, &[Act::Fold, Act::Call], 1);
+    }
+
+    /// Where the trembled solve has no EV either, or the missing reach is the opponent's, the
+    /// decision is unsolved. It is never graded from the solver's zeros.
+    #[test]
+    fn a_decision_without_evs_is_unsolved() {
+        let res = resources();
+        let hand = four_bet_pot(&[Act::Check, Act::BetTo(3450)]);
+        // the BTN never bets 75% with either range; the SB always bets KhTh against the first
+        for (oop, ip, own, reason) in [("JJ,KTs", "32s", false, "given a 0.2% probability failed: it then never has your opponent reach this point"), ("JJ,KTs", "55,22", true, "never has your opponent reach this point")] {
+            let hs = solve([engine::Range::parse(oop).unwrap(), engine::Range::parse(ip).unwrap()]);
+            let v = hs.current().public.node(&[LineAction::Check, LineAction::Bet(3450)], false).unwrap();
+            let hole = (hand.seats[0].hole[0], hand.seats[0].hole[1]);
+            assert_eq!(v.weights[0][v.hand_index(0, hole).unwrap()] > 0.0, own);
+            assert!(!v.has_ev(hole));
+            let g = grade(&res, &decision(&res, &hand, &hs, Act::Call), true, None);
+            assert_eq!(g["grade"], "Unsolved", "{g:#}");
+            assert!(g["unsolved_reason"].as_str().unwrap().contains(reason), "{}", g["unsolved_reason"]);
+        }
+    }
 }

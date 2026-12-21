@@ -31,7 +31,12 @@ turn and river card.
   tree cut the K72r tree from 6.4 GB to 1.2 GB.
 - **Rich current street, coarse future streets.** The turn and river are re-solved on the
   actual cards anyway, so inside a flop solve the turn/river subtrees only provide continuation
-  values: one size each is enough. The current street gets the full menu.
+  values, and get one size each. The current street gets the full menu. This is a trade for
+  speed, and it does move the grades. On 20 measured spots, giving the turn and river the richer
+  menus of their re-solves changes 11.6% of reach-weighted flop grades, against 1.4% from solver
+  error alone. Nearly all move by one category, and the action ranked best costs 0.5% of the pot
+  or more in 0.35% of decisions
+  ([`RESULTS.md`](../data/measurements/RESULTS.md#2-is-one-bet-size-on-later-streets-enough-for-flop-grades)).
 - **Threads matter** (compute-bound, not bandwidth-bound): K72r to 1% takes 27.8 s on 8
   threads, 23.0 s on 12, 17.0 s on 18. A GPU (Metal) CFR is the obvious next lever.
 - Compression (16-bit) halves memory at no speed cost (15.8 s vs 17.0 s).
@@ -111,6 +116,23 @@ A hand with zero weight in its range has no strategy. Measured options:
   the coach waits for it in the background; a bot with an off-range flop hand borrows the
   strategy of the in-range hand with the closest equity against the opponent's range.
 
+A hand can also lose its reach during the street. After an action the solver never takes with it,
+it has zero reach at every later decision of that street, and postflop-solver reports an EV of 0
+for each of its actions. Graded from those, every action would be "Best". So:
+
+- When the hero's hand has zero reach at the decision, the coach re-solves the street with a
+  tremble. Each earlier decision of the hero on the street is locked to the solve's own strategy
+  `s`, moved toward the action taken: `(1 - 0.002) * s + 0.002 * e_taken`. The note on the grade
+  says so.
+- The tremble applies to every hand of the hero's range. One solve then serves every hand on that
+  line, and it is cached like any other. It runs with the street's own targets, so on the flop it
+  costs one more flop solve, in the background.
+- If the re-solve fails, or the missing reach is the opponent's (in the solve or the re-solve they
+  never take their last action with any hand), there are no EVs to grade from, and the decision is
+  "Unsolved".
+- The counts are in
+  [`RESULTS.md`](../data/measurements/RESULTS.md#4-what-do-decisions-after-a-deviation-grade-as).
+
 ## 6. Bunching effect
 
 postflop-solver can account for the cards held by players who folded preflop:
@@ -134,7 +156,8 @@ turned into a lock by starting from the solver's per-hand strategy at that node 
 probability mass hand by hand, weakest hands folding first (strongest first when folding
 less), until the range-wide frequency matches. The exploit view locks a bot's profile
 (its distortion applied to every hand) at its next decision and reads the hero's best
-response. Locked solves are never cached.
+response. Neither kind of solve is cached. The coach's tremble (section 5) uses the same locks and
+is cached, under a key that covers the exact locked strategy.
 
 ## 8. Stack depths other than 100bb (Session mode)
 

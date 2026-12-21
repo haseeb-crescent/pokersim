@@ -109,6 +109,9 @@ pub struct NodeView {
     pub strategy: Vec<f32>,
     /// EV (chips, relative to folding now) per action per hand of the acting player
     pub ev: Option<Vec<f32>>,
+    /// own reach x compatible opponent reach of each hand of the acting player. Where it is 0
+    /// the solver has no EV, and `ev` holds 0 for every action. Computed with `ev` or equity.
+    pub reach: Option<Vec<f32>>,
     /// equity of each hand of the acting player against the opponent's range here
     pub equity: Option<Vec<f32>>,
     /// equity of each opponent hand against the acting player's range
@@ -139,6 +142,13 @@ impl NodeView {
         let i = self.hand_index(self.player, hand)?;
         let n = self.hands[self.player].len();
         Some((0..self.actions.len()).map(|a| ev[a * n + i]).collect())
+    }
+
+    /// Whether `hand_ev` holds real EVs for this hand, not the zeros the solver reports for a
+    /// hand it never gets here with (or never against an opponent hand).
+    pub fn has_ev(&self, hand: (Card, Card)) -> bool {
+        let i = self.hand_index(self.player, hand);
+        self.ev.is_some() && i.zip(self.reach.as_ref()).is_some_and(|(i, r)| r[i] > 0.0)
     }
 
     /// Aggregate frequency of each action over the acting player's range.
@@ -267,10 +277,11 @@ impl Spot {
         }
         inner.status.finalized = true;
         inner.status.elapsed_ms = t0.elapsed().as_millis() as u64;
-        // persist; flop solves keep only the flop street. Locked solves are not cached.
+        // persist; flop solves keep only the flop street. The Hunter and the exploit view start
+        // their locked solves with the cache disabled, so the only locked solves kept are trembles.
         let status = inner.status.clone();
         let street = canon.street();
-        let cacheable = canon.locks.is_empty() && canon.bunching.is_none();
+        let cacheable = canon.bunching.is_none();
         if let (Some(game), true) = (inner.game.as_mut(), cacheable) {
             let _ = cache.save(&self.key, game, street, &status, &canon);
         }
@@ -368,6 +379,7 @@ impl Spot {
                 weights,
                 strategy: vec![],
                 ev: None,
+                reach: None,
                 equity: None,
                 opp_equity: None,
                 mapped,
@@ -395,7 +407,8 @@ impl Spot {
         } else {
             (None, None, None)
         };
-        Ok(NodeView { terminal, chance, player, actions, hands, weights, strategy, ev, equity, opp_equity, mapped, committed: bets, pot, status })
+        let reach = (status.finalized || with_equity).then(|| game.normalized_weights(player).to_vec());
+        Ok(NodeView { terminal, chance, player, actions, hands, weights, strategy, ev, reach, equity, opp_equity, mapped, committed: bets, pot, status })
     }
 
     /// Overall EV (chips of pot share) and equity of every hand of both players at the node

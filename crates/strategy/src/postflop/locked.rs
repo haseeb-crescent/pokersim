@@ -5,9 +5,12 @@
 //! first when adding folds (strongest first when removing them), until the range-wide
 //! frequency matches the observation. The result is locked into a fresh solve, and the
 //! opponent's best response is read from it.
+//!
+//! `tremble_locks` is the other use: it perturbs a player's own earlier play so that a decision
+//! the solver never reaches gets reached, and can be evaluated.
 
 use super::spot::{LineAction, LockSpec};
-use super::worker::NodeView;
+use super::worker::{NodeView, Spot};
 use crate::bots::distort::distort_postflop;
 use crate::bots::profile::Profile;
 
@@ -143,7 +146,98 @@ pub fn lock_profile(view: &NodeView, line: &[LineAction], profile: &Profile) -> 
     LockSpec { line: line.to_vec(), hands: view.hands[p].clone(), strategy: out }
 }
 
+/// Selten's trembling hand along the line actually played: one lock per decision `player` made
+/// on it, holding the solve's own strategy `s` moved by `eps` toward the action taken,
+/// `(1 - eps) * s + eps * e_taken`, for every hand. Solved with these locks, every hand of the
+/// player reaches the end of `line`, so it has EVs there. Later decisions stay free.
+///
+/// Every hand trembles, not just the one being graded, so the solve depends only on the line.
+pub fn tremble_locks(spot: &Spot, line: &[LineAction], player: usize, eps: f32) -> Result<Vec<LockSpec>, String> {
+    let mut locks = Vec::new();
+    // the line in the tree's own actions: an off-tree flop size is played as the nearest one
+    let mut at: Vec<LineAction> = Vec::new();
+    for &action in line {
+        let view = spot.node(&at, false)?;
+        let mut next = at.clone();
+        next.push(action);
+        if let Some(&(_, used)) = spot.node(&next, false)?.mapped.last() {
+            *next.last_mut().unwrap() = used;
+        }
+        if view.player == player {
+            let taken = view.actions.iter().position(|a| Some(&a.action) == next.last()).ok_or("the action taken is not in the tree")?;
+            let (_, n, mut s) = rows(&view);
+            for (k, row) in s.chunks_exact_mut(n).enumerate() {
+                let e = if k == taken { eps } else { 0.0 };
+                row.iter_mut().for_each(|x| *x = (1.0 - eps) * *x + e);
+            }
+            locks.push(LockSpec { line: at, hands: view.hands[player].clone(), strategy: s });
+        }
+        at = next;
+    }
+    Ok(locks)
+}
+
 /// Range frequency of each action under a lock (for reporting).
 pub fn lock_frequencies(view: &NodeView, lock: &LockSpec) -> Vec<f32> {
     (0..view.actions.len()).map(|k| range_freq(view, &lock.strategy, k)).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::postflop::hand::FLOOR;
+    use crate::postflop::*;
+    use engine::card::cards_from_str;
+    use engine::Range;
+    use std::sync::Arc;
+    use std::time::Duration;
+
+    fn solve(locks: Vec<LockSpec>, cache: SolveCache) -> Arc<Spot> {
+        let spec = SpotSpec {
+            board: cards_from_str("6c8cJd").unwrap(),
+            ranges: [Range::parse("JJ,KTs").unwrap(), Range::parse("22,55").unwrap()],
+            pot: 4600,
+            stack: 7750,
+            depth: 10_000,
+            preset: TreePreset::Flop,
+            rake_pct: 0.05,
+            rake_cap: 300.0,
+            extra_lines: vec![],
+            locks,
+            bunching: None,
+        };
+        let s = Spot::start(spec, Arc::new(cache), SolveTargets::for_preset(TreePreset::Flop));
+        s.wait_final(Duration::from_secs(60));
+        s
+    }
+
+    #[test]
+    fn tremble_gives_every_hand_reach_and_survives_the_disk_cache() {
+        let base = solve(vec![], SolveCache::disabled());
+        let root = base.node(&[], false).unwrap();
+        let n = root.hands[0].len();
+        // the OOP player bets an off-tree size, played as the nearest one (33%)
+        let line = [LineAction::Bet(1600), LineAction::AllIn(7750)];
+        let locks = tremble_locks(&base, &line, 0, FLOOR).unwrap();
+        assert_eq!(locks.len(), 1, "one decision by player 0 before the end of the line");
+        assert!(locks[0].line.is_empty());
+        let bet = root.actions.iter().position(|a| a.action == LineAction::Bet(1518)).unwrap();
+        for (k, (&s, &t)) in root.strategy.iter().zip(&locks[0].strategy).enumerate() {
+            let want = (1.0 - FLOOR) * s + if k / n == bet { FLOOR } else { 0.0 };
+            assert!((t - want).abs() < 1e-6, "{t} for {want}");
+        }
+
+        let dir = std::env::temp_dir().join(format!("pokersim-tremble-{}", std::process::id()));
+        let full = solve(locks.clone(), SolveCache::disabled());
+        let saved = solve(locks.clone(), SolveCache::new(dir.clone()));
+        let loaded = solve(locks, SolveCache::new(dir.clone()));
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert!(loaded.status().from_cache && !saved.status().from_cache);
+        let want = full.node(&line, false).unwrap();
+        assert!(want.weights[0].iter().all(|&w| w >= 0.9 * FLOOR), "{:?}", want.weights[0]);
+        for s in [&saved, &loaded] {
+            let v = s.node(&line, false).unwrap();
+            assert_eq!((&v.weights, &v.strategy, &v.ev, &v.reach), (&want.weights, &want.strategy, &want.ev, &want.reach));
+        }
+    }
 }

@@ -1,0 +1,3156 @@
+{
+  "epsilon": 0.0020000000949949026,
+  "hand_decisions_without_ev_for_lack_of_opponent_reach": {
+    "hand_decisions": 9540,
+    "measured_spots": 80
+  },
+  "overall": {
+    "check_against_precise_solve": {
+      "grades_identical": 4745,
+      "grades_one_off": 388,
+      "grades_two_plus_off": 158,
+      "hand_decisions_it_reaches": 2298
+    },
+    "decisions_by_grade_of_worst_action": {
+      "Best": 55,
+      "Blunder": 11363,
+      "Correct": 95,
+      "Inaccuracy": 168,
+      "Mistake": 429
+    },
+    "grades_by_category": {
+      "Best": 12871,
+      "Blunder": 12677,
+      "Correct": 616,
+      "Inaccuracy": 1157,
+      "Mistake": 2573
+    },
+    "with_real_evs": 12110,
+    "without_ev_for_lack_of_opponent_reach": 1151,
+    "zero_reach_hand_decisions": 13261
+  },
+  "spots": [
+    {
+      "board": "8cQdKc",
+      "ip": "BB",
+      "lines": [
+        {
+          "flop_line": "Bet 1.5bb, Raise to 4.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 30,
+              "grades_one_off": 17,
+              "grades_two_plus_off": 10,
+              "hand_decisions_it_reaches": 19
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 83,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 12
+            },
+            "grades_by_category": {
+              "Best": 187,
+              "Blunder": 83,
+              "Correct": 3,
+              "Inaccuracy": 0,
+              "Mistake": 12
+            },
+            "with_real_evs": 95,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 95
+          },
+          "solve": "8cQdKc-100bb-46cd079db8f86c73",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Bet 1.5bb, Raise to 4.5bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 1,
+              "Blunder": 567,
+              "Correct": 1,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 570,
+              "Blunder": 567,
+              "Correct": 1,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 569,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 569
+          },
+          "solve": "8cQdKc-100bb-6d024f479b09117c",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 0.7bb, Raise to 2.0bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 66,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 33
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 369,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 369,
+              "Blunder": 369,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 369,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 369
+          },
+          "solve": "8cQdKc-100bb-950ceb602722b755",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 3,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 1
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 1,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 2,
+              "Blunder": 1,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 1,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 1
+          },
+          "solve": "8cQdKc-100bb-b5abc0219c135e8b",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Check, Bet 1.5bb, Raise to 4.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 291,
+              "grades_one_off": 6,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 99
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 320,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 322,
+              "Blunder": 506,
+              "Correct": 32,
+              "Inaccuracy": 51,
+              "Mistake": 49
+            },
+            "with_real_evs": 320,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 320
+          },
+          "solve": "8cQdKc-100bb-97f30a139231caa1",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.5bb, Raise to 4.5bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 0,
+            "without_ev_for_lack_of_opponent_reach": 258,
+            "zero_reach_hand_decisions": 258
+          },
+          "solve": "8cQdKc-100bb-c8196056d376eac8",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Check, Bet 0.7bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 2,
+              "grades_one_off": 1,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 1
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 1,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 2,
+              "Blunder": 1,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 1,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 1
+          },
+          "solve": "8cQdKc-100bb-b5abc0219c135e8b",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Check, Bet 0.7bb, Raise to 2.0bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 70,
+              "grades_one_off": 11,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 27
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 94,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 96,
+              "Blunder": 99,
+              "Correct": 4,
+              "Inaccuracy": 49,
+              "Mistake": 34
+            },
+            "with_real_evs": 94,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 94
+          },
+          "solve": "8cQdKc-100bb-5564d0f86a7641f0",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 0.7bb, Raise to 2.0bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 0,
+            "without_ev_for_lack_of_opponent_reach": 146,
+            "zero_reach_hand_decisions": 146
+          },
+          "solve": "8cQdKc-100bb-bcbf4472e5c3ea1c",
+          "to_act": "SB"
+        }
+      ],
+      "oop": "SB",
+      "preflop": "F-F-F-F-C-K",
+      "result": {
+        "check_against_precise_solve": {
+          "grades_identical": 462,
+          "grades_one_off": 35,
+          "grades_two_plus_off": 10,
+          "hand_decisions_it_reaches": 180
+        },
+        "decisions_by_grade_of_worst_action": {
+          "Best": 1,
+          "Blunder": 1435,
+          "Correct": 1,
+          "Inaccuracy": 0,
+          "Mistake": 12
+        },
+        "grades_by_category": {
+          "Best": 1548,
+          "Blunder": 1626,
+          "Correct": 40,
+          "Inaccuracy": 100,
+          "Mistake": 95
+        },
+        "with_real_evs": 1449,
+        "without_ev_for_lack_of_opponent_reach": 404,
+        "zero_reach_hand_decisions": 1853
+      },
+      "solves": {
+        "8cQdKc-100bb-46cd079db8f86c73": {
+          "exploitability_pct": 0.09849333763122559,
+          "iterations": 504,
+          "memory_gb": 1.700544816,
+          "seconds": 378.405
+        },
+        "8cQdKc-100bb-5564d0f86a7641f0": {
+          "exploitability_pct": 0.09968066215515137,
+          "iterations": 600,
+          "memory_gb": 1.700544816,
+          "seconds": 280.952
+        },
+        "8cQdKc-100bb-6d024f479b09117c": {
+          "exploitability_pct": 0.0997459888458252,
+          "iterations": 856,
+          "memory_gb": 1.700544816,
+          "seconds": 384.61
+        },
+        "8cQdKc-100bb-950ceb602722b755": {
+          "exploitability_pct": 0.09920620918273926,
+          "iterations": 696,
+          "memory_gb": 1.700544816,
+          "seconds": 500.359
+        },
+        "8cQdKc-100bb-97f30a139231caa1": {
+          "exploitability_pct": 0.09972953796386719,
+          "iterations": 608,
+          "memory_gb": 1.700544816,
+          "seconds": 282.051
+        },
+        "8cQdKc-100bb-b5abc0219c135e8b": {
+          "exploitability_pct": 0.09826064109802246,
+          "iterations": 520,
+          "memory_gb": 1.700544816,
+          "seconds": 237.786
+        },
+        "8cQdKc-100bb-bcbf4472e5c3ea1c": {
+          "exploitability_pct": 0.09795069694519043,
+          "iterations": 512,
+          "memory_gb": 1.700544816,
+          "seconds": 230.1
+        },
+        "8cQdKc-100bb-c8196056d376eac8": {
+          "exploitability_pct": 0.09995889663696289,
+          "iterations": 504,
+          "memory_gb": 1.700544816,
+          "seconds": 224.789
+        }
+      },
+      "spot": "Limped-11"
+    },
+    {
+      "board": "TcJdQc",
+      "ip": "BTN",
+      "lines": [
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 10,
+              "grades_one_off": 5,
+              "grades_two_plus_off": 6,
+              "hand_decisions_it_reaches": 7
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 318,
+              "Correct": 0,
+              "Inaccuracy": 23,
+              "Mistake": 32
+            },
+            "grades_by_category": {
+              "Best": 432,
+              "Blunder": 392,
+              "Correct": 39,
+              "Inaccuracy": 99,
+              "Mistake": 157
+            },
+            "with_real_evs": 373,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 373
+          },
+          "solve": "TcJdQc-100bb-ce546ff63a419bb9",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 0,
+            "without_ev_for_lack_of_opponent_reach": 40,
+            "zero_reach_hand_decisions": 40
+          },
+          "solve": "TcJdQc-100bb-20d5f47dbc8d5c07",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 29,
+              "grades_one_off": 13,
+              "grades_two_plus_off": 3,
+              "hand_decisions_it_reaches": 15
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 320,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 17
+            },
+            "grades_by_category": {
+              "Best": 374,
+              "Blunder": 428,
+              "Correct": 22,
+              "Inaccuracy": 41,
+              "Mistake": 146
+            },
+            "with_real_evs": 337,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 337
+          },
+          "solve": "TcJdQc-100bb-3d62c1ae12e1e2e2",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 55,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 55,
+              "Blunder": 55,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 55,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 55
+          },
+          "solve": "TcJdQc-100bb-8113f644eb11957f",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 6,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 2
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 24,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 8
+            },
+            "grades_by_category": {
+              "Best": 34,
+              "Blunder": 24,
+              "Correct": 2,
+              "Inaccuracy": 9,
+              "Mistake": 27
+            },
+            "with_real_evs": 32,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 32
+          },
+          "solve": "TcJdQc-100bb-c446c00b7178ed1f",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 24,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 12
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 304,
+              "Correct": 2,
+              "Inaccuracy": 1,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 307,
+              "Blunder": 304,
+              "Correct": 2,
+              "Inaccuracy": 1,
+              "Mistake": 0
+            },
+            "with_real_evs": 307,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 307
+          },
+          "solve": "TcJdQc-100bb-ce13eca49ee28f7f",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 3,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 1
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 22,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 26,
+              "Blunder": 22,
+              "Correct": 12,
+              "Inaccuracy": 4,
+              "Mistake": 2
+            },
+            "with_real_evs": 22,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 22
+          },
+          "solve": "TcJdQc-100bb-c1bfaa7772ccf622",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 28,
+              "grades_one_off": 2,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 15
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 4,
+              "Blunder": 244,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 252,
+              "Blunder": 244,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 248,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 248
+          },
+          "solve": "TcJdQc-100bb-9f47bc992e701275",
+          "to_act": "BB"
+        }
+      ],
+      "oop": "BB",
+      "preflop": "F-F-F-R-F-C",
+      "result": {
+        "check_against_precise_solve": {
+          "grades_identical": 100,
+          "grades_one_off": 20,
+          "grades_two_plus_off": 9,
+          "hand_decisions_it_reaches": 52
+        },
+        "decisions_by_grade_of_worst_action": {
+          "Best": 4,
+          "Blunder": 1287,
+          "Correct": 2,
+          "Inaccuracy": 24,
+          "Mistake": 57
+        },
+        "grades_by_category": {
+          "Best": 1480,
+          "Blunder": 1469,
+          "Correct": 77,
+          "Inaccuracy": 154,
+          "Mistake": 332
+        },
+        "with_real_evs": 1374,
+        "without_ev_for_lack_of_opponent_reach": 40,
+        "zero_reach_hand_decisions": 1414
+      },
+      "solves": {
+        "TcJdQc-100bb-20d5f47dbc8d5c07": {
+          "exploitability_pct": 0.09989166259765625,
+          "iterations": 304,
+          "memory_gb": 0.994492486,
+          "seconds": 86.423
+        },
+        "TcJdQc-100bb-3d62c1ae12e1e2e2": {
+          "exploitability_pct": 0.0961255133152008,
+          "iterations": 288,
+          "memory_gb": 0.994492486,
+          "seconds": 85.612
+        },
+        "TcJdQc-100bb-8113f644eb11957f": {
+          "exploitability_pct": 0.09387311339378357,
+          "iterations": 312,
+          "memory_gb": 0.994492486,
+          "seconds": 84.06
+        },
+        "TcJdQc-100bb-9f47bc992e701275": {
+          "exploitability_pct": 0.09700636565685272,
+          "iterations": 224,
+          "memory_gb": 0.994492486,
+          "seconds": 63.103
+        },
+        "TcJdQc-100bb-c1bfaa7772ccf622": {
+          "exploitability_pct": 0.09452507644891739,
+          "iterations": 192,
+          "memory_gb": 0.994492486,
+          "seconds": 54.266
+        },
+        "TcJdQc-100bb-c446c00b7178ed1f": {
+          "exploitability_pct": 0.09652605652809143,
+          "iterations": 224,
+          "memory_gb": 0.994492486,
+          "seconds": 62.606
+        },
+        "TcJdQc-100bb-ce13eca49ee28f7f": {
+          "exploitability_pct": 0.0999017208814621,
+          "iterations": 248,
+          "memory_gb": 0.994492486,
+          "seconds": 72.897
+        },
+        "TcJdQc-100bb-ce546ff63a419bb9": {
+          "exploitability_pct": 0.09597743302583694,
+          "iterations": 288,
+          "memory_gb": 0.994492486,
+          "seconds": 82.786
+        }
+      },
+      "spot": "SRP-12"
+    },
+    {
+      "board": "5c9dAc",
+      "ip": "BB",
+      "lines": [
+        {
+          "flop_line": "Bet 1.5bb, Raise to 4.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 91,
+              "Correct": 3,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 188,
+              "Blunder": 91,
+              "Correct": 3,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 94,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 94
+          },
+          "solve": "5c9dAc-100bb-17f298a917444395",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Bet 1.5bb, Raise to 4.5bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 978,
+              "grades_one_off": 20,
+              "grades_two_plus_off": 26,
+              "hand_decisions_it_reaches": 512
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 510,
+              "Correct": 0,
+              "Inaccuracy": 2,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 512,
+              "Blunder": 510,
+              "Correct": 0,
+              "Inaccuracy": 2,
+              "Mistake": 0
+            },
+            "with_real_evs": 512,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 512
+          },
+          "solve": "5c9dAc-100bb-a9d1d97b918e2817",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 0.7bb, Raise to 2.0bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 312,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 312,
+              "Blunder": 312,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 312,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 312
+          },
+          "solve": "5c9dAc-100bb-1cc0ccefa86af6fe",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.5bb, Raise to 4.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 24,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 8
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 171,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 171,
+              "Blunder": 295,
+              "Correct": 15,
+              "Inaccuracy": 9,
+              "Mistake": 23
+            },
+            "with_real_evs": 171,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 171
+          },
+          "solve": "5c9dAc-100bb-8b91511a967257df",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.5bb, Raise to 4.5bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 0,
+            "without_ev_for_lack_of_opponent_reach": 304,
+            "zero_reach_hand_decisions": 304
+          },
+          "solve": "5c9dAc-100bb-f8536cfb83861080",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Check, Bet 0.7bb, Raise to 2.0bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 20,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 22,
+              "Blunder": 20,
+              "Correct": 4,
+              "Inaccuracy": 2,
+              "Mistake": 12
+            },
+            "with_real_evs": 20,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 20
+          },
+          "solve": "5c9dAc-100bb-2060ce8d21707015",
+          "to_act": "BB"
+        }
+      ],
+      "oop": "SB",
+      "preflop": "F-F-F-F-C-K",
+      "result": {
+        "check_against_precise_solve": {
+          "grades_identical": 1002,
+          "grades_one_off": 20,
+          "grades_two_plus_off": 26,
+          "hand_decisions_it_reaches": 520
+        },
+        "decisions_by_grade_of_worst_action": {
+          "Best": 0,
+          "Blunder": 1104,
+          "Correct": 3,
+          "Inaccuracy": 2,
+          "Mistake": 0
+        },
+        "grades_by_category": {
+          "Best": 1205,
+          "Blunder": 1228,
+          "Correct": 22,
+          "Inaccuracy": 13,
+          "Mistake": 35
+        },
+        "with_real_evs": 1109,
+        "without_ev_for_lack_of_opponent_reach": 304,
+        "zero_reach_hand_decisions": 1413
+      },
+      "solves": {
+        "5c9dAc-100bb-17f298a917444395": {
+          "exploitability_pct": 0.09874784201383591,
+          "iterations": 552,
+          "memory_gb": 1.72955628,
+          "seconds": 443.91
+        },
+        "5c9dAc-100bb-1cc0ccefa86af6fe": {
+          "exploitability_pct": 0.0981135368347168,
+          "iterations": 552,
+          "memory_gb": 1.72955628,
+          "seconds": 417.342
+        },
+        "5c9dAc-100bb-2060ce8d21707015": {
+          "exploitability_pct": 0.09911023825407028,
+          "iterations": 648,
+          "memory_gb": 1.72955628,
+          "seconds": 314.291
+        },
+        "5c9dAc-100bb-8b91511a967257df": {
+          "exploitability_pct": 0.09839307516813278,
+          "iterations": 592,
+          "memory_gb": 1.72955628,
+          "seconds": 276.685
+        },
+        "5c9dAc-100bb-a9d1d97b918e2817": {
+          "exploitability_pct": 0.0997319221496582,
+          "iterations": 640,
+          "memory_gb": 1.72955628,
+          "seconds": 495.075
+        },
+        "5c9dAc-100bb-f8536cfb83861080": {
+          "exploitability_pct": 0.09787416458129883,
+          "iterations": 504,
+          "memory_gb": 1.72955628,
+          "seconds": 238.363
+        }
+      },
+      "spot": "Limped-09"
+    },
+    {
+      "board": "3cTdKc",
+      "ip": "BB",
+      "lines": [
+        {
+          "flop_line": "Bet 1.5bb, Raise to 4.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 52,
+              "Correct": 18,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 140,
+              "Blunder": 52,
+              "Correct": 18,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 70,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 70
+          },
+          "solve": "3cTdKc-100bb-376bf80346e991b6",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Bet 1.5bb, Raise to 4.5bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 1053,
+              "grades_one_off": 2,
+              "grades_two_plus_off": 21,
+              "hand_decisions_it_reaches": 538
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 558,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 1
+            },
+            "grades_by_category": {
+              "Best": 559,
+              "Blunder": 558,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 1
+            },
+            "with_real_evs": 559,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 559
+          },
+          "solve": "3cTdKc-100bb-03862eeaecb15426",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 0.7bb, Raise to 2.0bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 6,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 3
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 285,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 285,
+              "Blunder": 285,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 285,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 285
+          },
+          "solve": "3cTdKc-100bb-6e6b30241824c79e",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 2
+            },
+            "grades_by_category": {
+              "Best": 2,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 4
+            },
+            "with_real_evs": 2,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 2
+          },
+          "solve": "3cTdKc-100bb-82614327fb8164fc",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Check, Bet 1.5bb, Raise to 4.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 24,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 8
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 151,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 152,
+              "Blunder": 250,
+              "Correct": 7,
+              "Inaccuracy": 1,
+              "Mistake": 43
+            },
+            "with_real_evs": 151,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 151
+          },
+          "solve": "3cTdKc-100bb-cb3a9603cb31ce69",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.5bb, Raise to 4.5bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 0,
+            "without_ev_for_lack_of_opponent_reach": 205,
+            "zero_reach_hand_decisions": 205
+          },
+          "solve": "3cTdKc-100bb-4e89ed44048bae9b",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Check, Bet 0.7bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 2,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 4,
+              "Blunder": 0,
+              "Correct": 2,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 2,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 2
+          },
+          "solve": "3cTdKc-100bb-82614327fb8164fc",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Check, Bet 0.7bb, Raise to 2.0bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 6,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 2
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 28,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 34,
+              "Blunder": 34,
+              "Correct": 4,
+              "Inaccuracy": 2,
+              "Mistake": 10
+            },
+            "with_real_evs": 28,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 28
+          },
+          "solve": "3cTdKc-100bb-3b0e33b0d5cb2264",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 0.7bb, Raise to 2.0bb, All-in 99bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 0,
+            "without_ev_for_lack_of_opponent_reach": 86,
+            "zero_reach_hand_decisions": 86
+          },
+          "solve": "3cTdKc-100bb-6ee1ab468b7c343a",
+          "to_act": "SB"
+        }
+      ],
+      "oop": "SB",
+      "preflop": "F-F-F-F-C-K",
+      "result": {
+        "check_against_precise_solve": {
+          "grades_identical": 1089,
+          "grades_one_off": 2,
+          "grades_two_plus_off": 21,
+          "hand_decisions_it_reaches": 551
+        },
+        "decisions_by_grade_of_worst_action": {
+          "Best": 0,
+          "Blunder": 1074,
+          "Correct": 20,
+          "Inaccuracy": 0,
+          "Mistake": 3
+        },
+        "grades_by_category": {
+          "Best": 1176,
+          "Blunder": 1179,
+          "Correct": 31,
+          "Inaccuracy": 3,
+          "Mistake": 58
+        },
+        "with_real_evs": 1097,
+        "without_ev_for_lack_of_opponent_reach": 291,
+        "zero_reach_hand_decisions": 1388
+      },
+      "solves": {
+        "3cTdKc-100bb-03862eeaecb15426": {
+          "exploitability_pct": 0.09964311867952347,
+          "iterations": 648,
+          "memory_gb": 1.743118326,
+          "seconds": 504.405
+        },
+        "3cTdKc-100bb-376bf80346e991b6": {
+          "exploitability_pct": 0.09963488578796387,
+          "iterations": 576,
+          "memory_gb": 1.743118326,
+          "seconds": 454.233
+        },
+        "3cTdKc-100bb-3b0e33b0d5cb2264": {
+          "exploitability_pct": 0.09995889663696289,
+          "iterations": 656,
+          "memory_gb": 1.743118326,
+          "seconds": 311.882
+        },
+        "3cTdKc-100bb-4e89ed44048bae9b": {
+          "exploitability_pct": 0.0979398563504219,
+          "iterations": 560,
+          "memory_gb": 1.743118326,
+          "seconds": 277.246
+        },
+        "3cTdKc-100bb-6e6b30241824c79e": {
+          "exploitability_pct": 0.09949016571044922,
+          "iterations": 512,
+          "memory_gb": 1.743118326,
+          "seconds": 388.802
+        },
+        "3cTdKc-100bb-6ee1ab468b7c343a": {
+          "exploitability_pct": 0.09833359718322754,
+          "iterations": 568,
+          "memory_gb": 1.743118326,
+          "seconds": 260.965
+        },
+        "3cTdKc-100bb-82614327fb8164fc": {
+          "exploitability_pct": 0.0986776351928711,
+          "iterations": 584,
+          "memory_gb": 1.743118326,
+          "seconds": 280.563
+        },
+        "3cTdKc-100bb-cb3a9603cb31ce69": {
+          "exploitability_pct": 0.09977876394987106,
+          "iterations": 656,
+          "memory_gb": 1.743118326,
+          "seconds": 316.67
+        }
+      },
+      "spot": "Limped-07"
+    },
+    {
+      "board": "7c8cJd",
+      "ip": "BTN",
+      "lines": [
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 310,
+              "Correct": 5,
+              "Inaccuracy": 1,
+              "Mistake": 22
+            },
+            "grades_by_category": {
+              "Best": 383,
+              "Blunder": 431,
+              "Correct": 30,
+              "Inaccuracy": 62,
+              "Mistake": 108
+            },
+            "with_real_evs": 338,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 338
+          },
+          "solve": "7c8cJd-100bb-b5c2737bfe868165",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 302,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 21
+            },
+            "grades_by_category": {
+              "Best": 358,
+              "Blunder": 405,
+              "Correct": 22,
+              "Inaccuracy": 71,
+              "Mistake": 113
+            },
+            "with_real_evs": 323,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 323
+          },
+          "solve": "7c8cJd-100bb-f2d2edd300c2e52d",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 0,
+            "without_ev_for_lack_of_opponent_reach": 86,
+            "zero_reach_hand_decisions": 86
+          },
+          "solve": "7c8cJd-100bb-b6ce0ed3c19e0375",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 3,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 1
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 17,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 17,
+              "Blunder": 19,
+              "Correct": 4,
+              "Inaccuracy": 4,
+              "Mistake": 7
+            },
+            "with_real_evs": 17,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 17
+          },
+          "solve": "7c8cJd-100bb-7d032c102c878af4",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 18,
+              "grades_one_off": 2,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 10
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 251,
+              "Correct": 2,
+              "Inaccuracy": 12,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 265,
+              "Blunder": 251,
+              "Correct": 2,
+              "Inaccuracy": 12,
+              "Mistake": 0
+            },
+            "with_real_evs": 265,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 265
+          },
+          "solve": "7c8cJd-100bb-7f6b10f6b469e983",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 9,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 3
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 35,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 37,
+              "Blunder": 35,
+              "Correct": 8,
+              "Inaccuracy": 21,
+              "Mistake": 4
+            },
+            "with_real_evs": 35,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 35
+          },
+          "solve": "7c8cJd-100bb-37e0223495665321",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 38,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 19
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 214,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 214,
+              "Blunder": 214,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 214,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 214
+          },
+          "solve": "7c8cJd-100bb-b934dff0efd23f77",
+          "to_act": "BB"
+        }
+      ],
+      "oop": "BB",
+      "preflop": "F-F-F-R-F-C",
+      "result": {
+        "check_against_precise_solve": {
+          "grades_identical": 68,
+          "grades_one_off": 2,
+          "grades_two_plus_off": 0,
+          "hand_decisions_it_reaches": 33
+        },
+        "decisions_by_grade_of_worst_action": {
+          "Best": 0,
+          "Blunder": 1129,
+          "Correct": 7,
+          "Inaccuracy": 13,
+          "Mistake": 43
+        },
+        "grades_by_category": {
+          "Best": 1274,
+          "Blunder": 1355,
+          "Correct": 66,
+          "Inaccuracy": 170,
+          "Mistake": 232
+        },
+        "with_real_evs": 1192,
+        "without_ev_for_lack_of_opponent_reach": 86,
+        "zero_reach_hand_decisions": 1278
+      },
+      "solves": {
+        "7c8cJd-100bb-37e0223495665321": {
+          "exploitability_pct": 0.09881626814603806,
+          "iterations": 224,
+          "memory_gb": 1.0194039400000001,
+          "seconds": 57.949
+        },
+        "7c8cJd-100bb-7d032c102c878af4": {
+          "exploitability_pct": 0.09453687071800232,
+          "iterations": 232,
+          "memory_gb": 1.0194039400000001,
+          "seconds": 71.535
+        },
+        "7c8cJd-100bb-7f6b10f6b469e983": {
+          "exploitability_pct": 0.09258963912725449,
+          "iterations": 360,
+          "memory_gb": 1.0194039400000001,
+          "seconds": 113.485
+        },
+        "7c8cJd-100bb-b5c2737bfe868165": {
+          "exploitability_pct": 0.09255773574113846,
+          "iterations": 376,
+          "memory_gb": 1.0194039400000001,
+          "seconds": 112.314
+        },
+        "7c8cJd-100bb-b6ce0ed3c19e0375": {
+          "exploitability_pct": 0.09851594269275665,
+          "iterations": 304,
+          "memory_gb": 1.0194039400000001,
+          "seconds": 88.622
+        },
+        "7c8cJd-100bb-b934dff0efd23f77": {
+          "exploitability_pct": 0.09604644775390625,
+          "iterations": 256,
+          "memory_gb": 1.0194039400000001,
+          "seconds": 65.074
+        },
+        "7c8cJd-100bb-f2d2edd300c2e52d": {
+          "exploitability_pct": 0.09251299500465393,
+          "iterations": 376,
+          "memory_gb": 1.0194039400000001,
+          "seconds": 112.111
+        }
+      },
+      "spot": "SRP-11"
+    },
+    {
+      "board": "2c9dTh",
+      "ip": "BTN",
+      "lines": [
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 2,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 1,
+              "hand_decisions_it_reaches": 1
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 324,
+              "Correct": 0,
+              "Inaccuracy": 2,
+              "Mistake": 3
+            },
+            "grades_by_category": {
+              "Best": 362,
+              "Blunder": 434,
+              "Correct": 15,
+              "Inaccuracy": 48,
+              "Mistake": 128
+            },
+            "with_real_evs": 329,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 329
+          },
+          "solve": "2c9dTh-100bb-ce279ab5f7441395",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 2,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 1
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 1,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 2,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 1,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 1
+          },
+          "solve": "2c9dTh-100bb-5156af8150b8cfda",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 12,
+              "grades_one_off": 1,
+              "grades_two_plus_off": 2,
+              "hand_decisions_it_reaches": 5
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 289,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 7
+            },
+            "grades_by_category": {
+              "Best": 311,
+              "Blunder": 337,
+              "Correct": 25,
+              "Inaccuracy": 40,
+              "Mistake": 175
+            },
+            "with_real_evs": 296,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 296
+          },
+          "solve": "2c9dTh-100bb-2ddd282b31b19df3",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 58,
+              "grades_one_off": 2,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 20
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 63,
+              "Correct": 0,
+              "Inaccuracy": 1,
+              "Mistake": 4
+            },
+            "grades_by_category": {
+              "Best": 72,
+              "Blunder": 64,
+              "Correct": 15,
+              "Inaccuracy": 16,
+              "Mistake": 37
+            },
+            "with_real_evs": 68,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 68
+          },
+          "solve": "2c9dTh-100bb-304f51ece927564c",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 21,
+              "grades_one_off": 5,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 13
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 2,
+              "Blunder": 248,
+              "Correct": 8,
+              "Inaccuracy": 15,
+              "Mistake": 24
+            },
+            "grades_by_category": {
+              "Best": 299,
+              "Blunder": 248,
+              "Correct": 8,
+              "Inaccuracy": 15,
+              "Mistake": 24
+            },
+            "with_real_evs": 297,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 297
+          },
+          "solve": "2c9dTh-100bb-9e9a4aaeb8ad4708",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 15,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 5
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 10,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 3
+            },
+            "grades_by_category": {
+              "Best": 13,
+              "Blunder": 13,
+              "Correct": 5,
+              "Inaccuracy": 5,
+              "Mistake": 3
+            },
+            "with_real_evs": 13,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 13
+          },
+          "solve": "2c9dTh-100bb-0f4b2871542a9ca8",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 29,
+              "grades_one_off": 3,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 16
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 198,
+              "Correct": 1,
+              "Inaccuracy": 4,
+              "Mistake": 15
+            },
+            "grades_by_category": {
+              "Best": 218,
+              "Blunder": 198,
+              "Correct": 1,
+              "Inaccuracy": 4,
+              "Mistake": 15
+            },
+            "with_real_evs": 218,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 218
+          },
+          "solve": "2c9dTh-100bb-ce561f967ddf7e21",
+          "to_act": "BB"
+        }
+      ],
+      "oop": "BB",
+      "preflop": "F-F-F-R-F-C",
+      "result": {
+        "check_against_precise_solve": {
+          "grades_identical": 139,
+          "grades_one_off": 11,
+          "grades_two_plus_off": 3,
+          "hand_decisions_it_reaches": 61
+        },
+        "decisions_by_grade_of_worst_action": {
+          "Best": 3,
+          "Blunder": 1132,
+          "Correct": 9,
+          "Inaccuracy": 22,
+          "Mistake": 56
+        },
+        "grades_by_category": {
+          "Best": 1277,
+          "Blunder": 1294,
+          "Correct": 69,
+          "Inaccuracy": 128,
+          "Mistake": 382
+        },
+        "with_real_evs": 1222,
+        "without_ev_for_lack_of_opponent_reach": 0,
+        "zero_reach_hand_decisions": 1222
+      },
+      "solves": {
+        "2c9dTh-100bb-0f4b2871542a9ca8": {
+          "exploitability_pct": 0.09594587981700897,
+          "iterations": 240,
+          "memory_gb": 1.668979408,
+          "seconds": 114.339
+        },
+        "2c9dTh-100bb-2ddd282b31b19df3": {
+          "exploitability_pct": 0.0952301025390625,
+          "iterations": 328,
+          "memory_gb": 1.668979408,
+          "seconds": 163.659
+        },
+        "2c9dTh-100bb-304f51ece927564c": {
+          "exploitability_pct": 0.098602294921875,
+          "iterations": 232,
+          "memory_gb": 1.668979408,
+          "seconds": 111.568
+        },
+        "2c9dTh-100bb-5156af8150b8cfda": {
+          "exploitability_pct": 0.09410164505243301,
+          "iterations": 328,
+          "memory_gb": 1.668979408,
+          "seconds": 149.156
+        },
+        "2c9dTh-100bb-9e9a4aaeb8ad4708": {
+          "exploitability_pct": 0.09685585647821426,
+          "iterations": 256,
+          "memory_gb": 1.668979408,
+          "seconds": 124.285
+        },
+        "2c9dTh-100bb-ce279ab5f7441395": {
+          "exploitability_pct": 0.0952252447605133,
+          "iterations": 328,
+          "memory_gb": 1.668979408,
+          "seconds": 160.14
+        },
+        "2c9dTh-100bb-ce561f967ddf7e21": {
+          "exploitability_pct": 0.09715617448091507,
+          "iterations": 400,
+          "memory_gb": 1.668979408,
+          "seconds": 196.832
+        }
+      },
+      "spot": "SRP-01"
+    },
+    {
+      "board": "2c4dTd",
+      "ip": "BTN",
+      "lines": [
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 219,
+              "grades_one_off": 45,
+              "grades_two_plus_off": 9,
+              "hand_decisions_it_reaches": 91
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 267,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 6
+            },
+            "grades_by_category": {
+              "Best": 289,
+              "Blunder": 327,
+              "Correct": 24,
+              "Inaccuracy": 33,
+              "Mistake": 146
+            },
+            "with_real_evs": 273,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 273
+          },
+          "solve": "2c4dTd-100bb-667cbdb5c1c4cbbb",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 198,
+              "grades_one_off": 31,
+              "grades_two_plus_off": 13,
+              "hand_decisions_it_reaches": 121
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 13,
+              "Blunder": 80,
+              "Correct": 5,
+              "Inaccuracy": 22,
+              "Mistake": 1
+            },
+            "grades_by_category": {
+              "Best": 134,
+              "Blunder": 80,
+              "Correct": 5,
+              "Inaccuracy": 22,
+              "Mistake": 1
+            },
+            "with_real_evs": 121,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 121
+          },
+          "solve": "2c4dTd-100bb-28ec99722c6fbfa3",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 193,
+              "grades_one_off": 62,
+              "grades_two_plus_off": 18,
+              "hand_decisions_it_reaches": 91
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 198,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 7
+            },
+            "grades_by_category": {
+              "Best": 212,
+              "Blunder": 203,
+              "Correct": 25,
+              "Inaccuracy": 52,
+              "Mistake": 123
+            },
+            "with_real_evs": 205,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 205
+          },
+          "solve": "2c4dTd-100bb-790f2f14a1b3509a",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 1,
+              "grades_one_off": 7,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 4
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 4,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 4,
+              "Blunder": 0,
+              "Correct": 4,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 4,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 4
+          },
+          "solve": "2c4dTd-100bb-5df51c4e6b9807eb",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 274,
+              "grades_one_off": 11,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 95
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 97,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 26
+            },
+            "grades_by_category": {
+              "Best": 130,
+              "Blunder": 98,
+              "Correct": 15,
+              "Inaccuracy": 43,
+              "Mistake": 83
+            },
+            "with_real_evs": 123,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 123
+          },
+          "solve": "2c4dTd-100bb-2d0e2b305560e081",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 111,
+              "grades_one_off": 11,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 61
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 7,
+              "Blunder": 224,
+              "Correct": 3,
+              "Inaccuracy": 8,
+              "Mistake": 10
+            },
+            "grades_by_category": {
+              "Best": 259,
+              "Blunder": 224,
+              "Correct": 3,
+              "Inaccuracy": 8,
+              "Mistake": 10
+            },
+            "with_real_evs": 252,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 252
+          },
+          "solve": "2c4dTd-100bb-46dff9ef7319afff",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 39,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 13
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 16,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 16,
+              "Blunder": 22,
+              "Correct": 0,
+              "Inaccuracy": 6,
+              "Mistake": 4
+            },
+            "with_real_evs": 16,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 16
+          },
+          "solve": "2c4dTd-100bb-3bb92327971a3923",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 145,
+              "grades_one_off": 4,
+              "grades_two_plus_off": 5,
+              "hand_decisions_it_reaches": 77
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 3,
+              "Blunder": 195,
+              "Correct": 2,
+              "Inaccuracy": 12,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 215,
+              "Blunder": 195,
+              "Correct": 2,
+              "Inaccuracy": 12,
+              "Mistake": 0
+            },
+            "with_real_evs": 212,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 212
+          },
+          "solve": "2c4dTd-100bb-90a7cc2b20ed521e",
+          "to_act": "BB"
+        }
+      ],
+      "oop": "BB",
+      "preflop": "F-F-F-R-F-C",
+      "result": {
+        "check_against_precise_solve": {
+          "grades_identical": 1180,
+          "grades_one_off": 171,
+          "grades_two_plus_off": 45,
+          "hand_decisions_it_reaches": 553
+        },
+        "decisions_by_grade_of_worst_action": {
+          "Best": 23,
+          "Blunder": 1077,
+          "Correct": 14,
+          "Inaccuracy": 42,
+          "Mistake": 50
+        },
+        "grades_by_category": {
+          "Best": 1259,
+          "Blunder": 1149,
+          "Correct": 78,
+          "Inaccuracy": 176,
+          "Mistake": 367
+        },
+        "with_real_evs": 1206,
+        "without_ev_for_lack_of_opponent_reach": 0,
+        "zero_reach_hand_decisions": 1206
+      },
+      "solves": {
+        "2c4dTd-100bb-28ec99722c6fbfa3": {
+          "exploitability_pct": 0.09906387329101562,
+          "iterations": 344,
+          "memory_gb": 1.030315528,
+          "seconds": 107.772
+        },
+        "2c4dTd-100bb-2d0e2b305560e081": {
+          "exploitability_pct": 0.09858980774879456,
+          "iterations": 280,
+          "memory_gb": 1.030315528,
+          "seconds": 85.025
+        },
+        "2c4dTd-100bb-3bb92327971a3923": {
+          "exploitability_pct": 0.0963488519191742,
+          "iterations": 248,
+          "memory_gb": 1.030315528,
+          "seconds": 77.231
+        },
+        "2c4dTd-100bb-46dff9ef7319afff": {
+          "exploitability_pct": 0.08892059326171875,
+          "iterations": 336,
+          "memory_gb": 1.030315528,
+          "seconds": 112.725
+        },
+        "2c4dTd-100bb-5df51c4e6b9807eb": {
+          "exploitability_pct": 0.09535841643810272,
+          "iterations": 384,
+          "memory_gb": 1.030315528,
+          "seconds": 118.377
+        },
+        "2c4dTd-100bb-667cbdb5c1c4cbbb": {
+          "exploitability_pct": 0.09524674713611603,
+          "iterations": 304,
+          "memory_gb": 1.030315528,
+          "seconds": 96.078
+        },
+        "2c4dTd-100bb-790f2f14a1b3509a": {
+          "exploitability_pct": 0.0981701910495758,
+          "iterations": 368,
+          "memory_gb": 1.030315528,
+          "seconds": 116.743
+        },
+        "2c4dTd-100bb-90a7cc2b20ed521e": {
+          "exploitability_pct": 0.09858252853155136,
+          "iterations": 320,
+          "memory_gb": 1.030315528,
+          "seconds": 101.642
+        }
+      },
+      "spot": "SRP-07"
+    },
+    {
+      "board": "5c8cQd",
+      "ip": "BTN",
+      "lines": [
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 32,
+              "grades_one_off": 13,
+              "grades_two_plus_off": 3,
+              "hand_decisions_it_reaches": 16
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 2,
+              "Blunder": 263,
+              "Correct": 6,
+              "Inaccuracy": 12,
+              "Mistake": 50
+            },
+            "grades_by_category": {
+              "Best": 383,
+              "Blunder": 334,
+              "Correct": 25,
+              "Inaccuracy": 36,
+              "Mistake": 221
+            },
+            "with_real_evs": 333,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 333
+          },
+          "solve": "5c8cQd-100bb-fd28afed4f8d407c",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 33,
+              "grades_one_off": 1,
+              "grades_two_plus_off": 6,
+              "hand_decisions_it_reaches": 20
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 13,
+              "Correct": 0,
+              "Inaccuracy": 3,
+              "Mistake": 4
+            },
+            "grades_by_category": {
+              "Best": 20,
+              "Blunder": 13,
+              "Correct": 0,
+              "Inaccuracy": 3,
+              "Mistake": 4
+            },
+            "with_real_evs": 20,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 20
+          },
+          "solve": "5c8cQd-100bb-5439e35c88636418",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 108,
+              "grades_one_off": 44,
+              "grades_two_plus_off": 19,
+              "hand_decisions_it_reaches": 57
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 3,
+              "Blunder": 226,
+              "Correct": 0,
+              "Inaccuracy": 16,
+              "Mistake": 36
+            },
+            "grades_by_category": {
+              "Best": 323,
+              "Blunder": 254,
+              "Correct": 37,
+              "Inaccuracy": 66,
+              "Mistake": 163
+            },
+            "with_real_evs": 281,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 281
+          },
+          "solve": "5c8cQd-100bb-725673118609b04b",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 0,
+              "Blunder": 0,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 0,
+            "without_ev_for_lack_of_opponent_reach": 26,
+            "zero_reach_hand_decisions": 26
+          },
+          "solve": "5c8cQd-100bb-5826bd3588fa3ab0",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 73,
+              "grades_one_off": 11,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 28
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 72,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 76,
+              "Blunder": 89,
+              "Correct": 9,
+              "Inaccuracy": 23,
+              "Mistake": 19
+            },
+            "with_real_evs": 72,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 72
+          },
+          "solve": "5c8cQd-100bb-e2d91bbf42b24c4d",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 26,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 13
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 267,
+              "Correct": 0,
+              "Inaccuracy": 3,
+              "Mistake": 2
+            },
+            "grades_by_category": {
+              "Best": 272,
+              "Blunder": 267,
+              "Correct": 0,
+              "Inaccuracy": 3,
+              "Mistake": 2
+            },
+            "with_real_evs": 272,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 272
+          },
+          "solve": "5c8cQd-100bb-2597368cf86e13b9",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 27,
+              "grades_one_off": 3,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 10
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 16,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 16,
+              "Blunder": 18,
+              "Correct": 5,
+              "Inaccuracy": 9,
+              "Mistake": 0
+            },
+            "with_real_evs": 16,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 16
+          },
+          "solve": "5c8cQd-100bb-fb174174a449d0d9",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 26,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 13
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 175,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 1
+            },
+            "grades_by_category": {
+              "Best": 176,
+              "Blunder": 175,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 1
+            },
+            "with_real_evs": 176,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 176
+          },
+          "solve": "5c8cQd-100bb-a401881662384e69",
+          "to_act": "BB"
+        }
+      ],
+      "oop": "BB",
+      "preflop": "F-F-F-R-F-C",
+      "result": {
+        "check_against_precise_solve": {
+          "grades_identical": 325,
+          "grades_one_off": 72,
+          "grades_two_plus_off": 28,
+          "hand_decisions_it_reaches": 157
+        },
+        "decisions_by_grade_of_worst_action": {
+          "Best": 5,
+          "Blunder": 1032,
+          "Correct": 6,
+          "Inaccuracy": 34,
+          "Mistake": 93
+        },
+        "grades_by_category": {
+          "Best": 1266,
+          "Blunder": 1150,
+          "Correct": 76,
+          "Inaccuracy": 140,
+          "Mistake": 410
+        },
+        "with_real_evs": 1170,
+        "without_ev_for_lack_of_opponent_reach": 26,
+        "zero_reach_hand_decisions": 1196
+      },
+      "solves": {
+        "5c8cQd-100bb-2597368cf86e13b9": {
+          "exploitability_pct": 0.09627082198858261,
+          "iterations": 312,
+          "memory_gb": 1.014102478,
+          "seconds": 96.261
+        },
+        "5c8cQd-100bb-5439e35c88636418": {
+          "exploitability_pct": 0.09418141096830368,
+          "iterations": 296,
+          "memory_gb": 1.014102478,
+          "seconds": 88.605
+        },
+        "5c8cQd-100bb-5826bd3588fa3ab0": {
+          "exploitability_pct": 0.09350239485502243,
+          "iterations": 288,
+          "memory_gb": 1.014102478,
+          "seconds": 90.68
+        },
+        "5c8cQd-100bb-725673118609b04b": {
+          "exploitability_pct": 0.09809043258428574,
+          "iterations": 304,
+          "memory_gb": 1.014102478,
+          "seconds": 97.61
+        },
+        "5c8cQd-100bb-a401881662384e69": {
+          "exploitability_pct": 0.09956776350736618,
+          "iterations": 256,
+          "memory_gb": 1.014102478,
+          "seconds": 76.532
+        },
+        "5c8cQd-100bb-e2d91bbf42b24c4d": {
+          "exploitability_pct": 0.08801893889904022,
+          "iterations": 296,
+          "memory_gb": 1.014102478,
+          "seconds": 91.668
+        },
+        "5c8cQd-100bb-fb174174a449d0d9": {
+          "exploitability_pct": 0.09648999571800232,
+          "iterations": 224,
+          "memory_gb": 1.014102478,
+          "seconds": 66.274
+        },
+        "5c8cQd-100bb-fd28afed4f8d407c": {
+          "exploitability_pct": 0.09806719422340393,
+          "iterations": 304,
+          "memory_gb": 1.014102478,
+          "seconds": 94.382
+        }
+      },
+      "spot": "SRP-10"
+    },
+    {
+      "board": "TcQdAh",
+      "ip": "BB",
+      "lines": [
+        {
+          "flop_line": "Bet 6bb, Raise to 18bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 43,
+              "grades_one_off": 2,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 15
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 54,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 1
+            },
+            "grades_by_category": {
+              "Best": 56,
+              "Blunder": 80,
+              "Correct": 5,
+              "Inaccuracy": 3,
+              "Mistake": 21
+            },
+            "with_real_evs": 55,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 55
+          },
+          "solve": "TcQdAh-100bb-77af6ae93e4cce42",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Bet 6bb, Raise to 18bb, All-in 96bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 12,
+              "grades_one_off": 10,
+              "grades_two_plus_off": 8,
+              "hand_decisions_it_reaches": 15
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 8,
+              "Blunder": 271,
+              "Correct": 9,
+              "Inaccuracy": 0,
+              "Mistake": 7
+            },
+            "grades_by_category": {
+              "Best": 303,
+              "Blunder": 271,
+              "Correct": 9,
+              "Inaccuracy": 0,
+              "Mistake": 7
+            },
+            "with_real_evs": 295,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 295
+          },
+          "solve": "TcQdAh-100bb-eeeee59261830bb0",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 2.6bb, Raise to 7.9bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 12,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 12,
+              "Blunder": 13,
+              "Correct": 6,
+              "Inaccuracy": 5,
+              "Mistake": 0
+            },
+            "with_real_evs": 12,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 12
+          },
+          "solve": "TcQdAh-100bb-71ef4167f095140b",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Bet 2.6bb, Raise to 7.9bb, All-in 96bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 8,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 4
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 230,
+              "Correct": 3,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 233,
+              "Blunder": 230,
+              "Correct": 3,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 233,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 233
+          },
+          "solve": "TcQdAh-100bb-b0bcdf149e5af8b4",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 6bb, Raise to 18bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 7,
+              "grades_one_off": 4,
+              "grades_two_plus_off": 1,
+              "hand_decisions_it_reaches": 4
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 228,
+              "Correct": 1,
+              "Inaccuracy": 1,
+              "Mistake": 2
+            },
+            "grades_by_category": {
+              "Best": 243,
+              "Blunder": 238,
+              "Correct": 15,
+              "Inaccuracy": 43,
+              "Mistake": 157
+            },
+            "with_real_evs": 232,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 232
+          },
+          "solve": "TcQdAh-100bb-e338a8fd0385ac1c",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 6bb, Raise to 18bb, All-in 96bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 7,
+              "grades_one_off": 5,
+              "grades_two_plus_off": 2,
+              "hand_decisions_it_reaches": 7
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 5,
+              "Blunder": 80,
+              "Correct": 11,
+              "Inaccuracy": 3,
+              "Mistake": 17
+            },
+            "grades_by_category": {
+              "Best": 121,
+              "Blunder": 80,
+              "Correct": 11,
+              "Inaccuracy": 3,
+              "Mistake": 17
+            },
+            "with_real_evs": 116,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 116
+          },
+          "solve": "TcQdAh-100bb-54348ab6d718fc61",
+          "to_act": "SB"
+        },
+        {
+          "flop_line": "Check, Bet 2.6bb, Raise to 7.9bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 19,
+              "grades_one_off": 1,
+              "grades_two_plus_off": 1,
+              "hand_decisions_it_reaches": 7
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 211,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 233,
+              "Blunder": 238,
+              "Correct": 29,
+              "Inaccuracy": 59,
+              "Mistake": 74
+            },
+            "with_real_evs": 211,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 211
+          },
+          "solve": "TcQdAh-100bb-23f877b96d4f7298",
+          "to_act": "BB"
+        }
+      ],
+      "oop": "SB",
+      "preflop": "F-F-F-F-C-R-C",
+      "result": {
+        "check_against_precise_solve": {
+          "grades_identical": 96,
+          "grades_one_off": 22,
+          "grades_two_plus_off": 12,
+          "hand_decisions_it_reaches": 52
+        },
+        "decisions_by_grade_of_worst_action": {
+          "Best": 13,
+          "Blunder": 1086,
+          "Correct": 24,
+          "Inaccuracy": 4,
+          "Mistake": 27
+        },
+        "grades_by_category": {
+          "Best": 1201,
+          "Blunder": 1150,
+          "Correct": 78,
+          "Inaccuracy": 113,
+          "Mistake": 276
+        },
+        "with_real_evs": 1154,
+        "without_ev_for_lack_of_opponent_reach": 0,
+        "zero_reach_hand_decisions": 1154
+      },
+      "solves": {
+        "TcQdAh-100bb-23f877b96d4f7298": {
+          "exploitability_pct": 0.09474945068359375,
+          "iterations": 304,
+          "memory_gb": 1.28069024,
+          "seconds": 88.004
+        },
+        "TcQdAh-100bb-54348ab6d718fc61": {
+          "exploitability_pct": 0.09560155868530273,
+          "iterations": 248,
+          "memory_gb": 1.28069024,
+          "seconds": 72.439
+        },
+        "TcQdAh-100bb-71ef4167f095140b": {
+          "exploitability_pct": 0.09892988204956055,
+          "iterations": 248,
+          "memory_gb": 1.28069024,
+          "seconds": 71.526
+        },
+        "TcQdAh-100bb-77af6ae93e4cce42": {
+          "exploitability_pct": 0.09708356857299805,
+          "iterations": 248,
+          "memory_gb": 1.28069024,
+          "seconds": 74.523
+        },
+        "TcQdAh-100bb-b0bcdf149e5af8b4": {
+          "exploitability_pct": 0.09915447235107422,
+          "iterations": 400,
+          "memory_gb": 1.28069024,
+          "seconds": 115.353
+        },
+        "TcQdAh-100bb-e338a8fd0385ac1c": {
+          "exploitability_pct": 0.09940671920776367,
+          "iterations": 304,
+          "memory_gb": 1.28069024,
+          "seconds": 88.62
+        },
+        "TcQdAh-100bb-eeeee59261830bb0": {
+          "exploitability_pct": 0.09960699081420898,
+          "iterations": 344,
+          "memory_gb": 1.28069024,
+          "seconds": 103.033
+        }
+      },
+      "spot": "SRP-21"
+    },
+    {
+      "board": "3c4d9c",
+      "ip": "BTN",
+      "lines": [
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 17,
+              "grades_one_off": 10,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 9
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 257,
+              "Correct": 0,
+              "Inaccuracy": 6,
+              "Mistake": 24
+            },
+            "grades_by_category": {
+              "Best": 297,
+              "Blunder": 305,
+              "Correct": 15,
+              "Inaccuracy": 57,
+              "Mistake": 187
+            },
+            "with_real_evs": 287,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 287
+          },
+          "solve": "3c4d9c-100bb-72eb4f092d39f804",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 145,
+              "grades_one_off": 8,
+              "grades_two_plus_off": 1,
+              "hand_decisions_it_reaches": 77
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 1,
+              "Blunder": 45,
+              "Correct": 6,
+              "Inaccuracy": 6,
+              "Mistake": 19
+            },
+            "grades_by_category": {
+              "Best": 78,
+              "Blunder": 45,
+              "Correct": 6,
+              "Inaccuracy": 6,
+              "Mistake": 19
+            },
+            "with_real_evs": 77,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 77
+          },
+          "solve": "3c4d9c-100bb-461e1da6795eee00",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 34,
+              "grades_one_off": 11,
+              "grades_two_plus_off": 3,
+              "hand_decisions_it_reaches": 16
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 222,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 18
+            },
+            "grades_by_category": {
+              "Best": 263,
+              "Blunder": 239,
+              "Correct": 43,
+              "Inaccuracy": 62,
+              "Mistake": 113
+            },
+            "with_real_evs": 240,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 240
+          },
+          "solve": "3c4d9c-100bb-c1872118e9b3781c",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 2,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 1
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 1,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 1,
+              "Blunder": 1,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "with_real_evs": 1,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 1
+          },
+          "solve": "3c4d9c-100bb-69338b2ea63bb973",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 50,
+              "grades_one_off": 4,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 18
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 66,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 19
+            },
+            "grades_by_category": {
+              "Best": 94,
+              "Blunder": 71,
+              "Correct": 12,
+              "Inaccuracy": 19,
+              "Mistake": 59
+            },
+            "with_real_evs": 85,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 85
+          },
+          "solve": "3c4d9c-100bb-237ed02ec507e97b",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 4.1bb, Raise to 12.4bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 20,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 10
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 1,
+              "Blunder": 223,
+              "Correct": 2,
+              "Inaccuracy": 15,
+              "Mistake": 6
+            },
+            "grades_by_category": {
+              "Best": 248,
+              "Blunder": 223,
+              "Correct": 2,
+              "Inaccuracy": 15,
+              "Mistake": 6
+            },
+            "with_real_evs": 247,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 247
+          },
+          "solve": "3c4d9c-100bb-763ef6a45da56fbd",
+          "to_act": "BB"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 0,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 0
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 0,
+              "Blunder": 1,
+              "Correct": 0,
+              "Inaccuracy": 0,
+              "Mistake": 0
+            },
+            "grades_by_category": {
+              "Best": 1,
+              "Blunder": 1,
+              "Correct": 0,
+              "Inaccuracy": 1,
+              "Mistake": 0
+            },
+            "with_real_evs": 1,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 1
+          },
+          "solve": "3c4d9c-100bb-8462d11820057486",
+          "to_act": "BTN"
+        },
+        {
+          "flop_line": "Check, Bet 1.8bb, Raise to 5.5bb, All-in 97.5bb",
+          "result": {
+            "check_against_precise_solve": {
+              "grades_identical": 16,
+              "grades_one_off": 0,
+              "grades_two_plus_off": 0,
+              "hand_decisions_it_reaches": 8
+            },
+            "decisions_by_grade_of_worst_action": {
+              "Best": 4,
+              "Blunder": 192,
+              "Correct": 1,
+              "Inaccuracy": 0,
+              "Mistake": 2
+            },
+            "grades_by_category": {
+              "Best": 203,
+              "Blunder": 192,
+              "Correct": 1,
+              "Inaccuracy": 0,
+              "Mistake": 2
+            },
+            "with_real_evs": 199,
+            "without_ev_for_lack_of_opponent_reach": 0,
+            "zero_reach_hand_decisions": 199
+          },
+          "solve": "3c4d9c-100bb-034cc15c4c551bd2",
+          "to_act": "BB"
+        }
+      ],
+      "oop": "BB",
+      "preflop": "F-F-F-R-F-C",
+      "result": {
+        "check_against_precise_solve": {
+          "grades_identical": 284,
+          "grades_one_off": 33,
+          "grades_two_plus_off": 4,
+          "hand_decisions_it_reaches": 139
+        },
+        "decisions_by_grade_of_worst_action": {
+          "Best": 6,
+          "Blunder": 1007,
+          "Correct": 9,
+          "Inaccuracy": 27,
+          "Mistake": 88
+        },
+        "grades_by_category": {
+          "Best": 1185,
+          "Blunder": 1077,
+          "Correct": 79,
+          "Inaccuracy": 160,
+          "Mistake": 386
+        },
+        "with_real_evs": 1137,
+        "without_ev_for_lack_of_opponent_reach": 0,
+        "zero_reach_hand_decisions": 1137
+      },
+      "solves": {
+        "3c4d9c-100bb-034cc15c4c551bd2": {
+          "exploitability_pct": 0.09442520141601562,
+          "iterations": 360,
+          "memory_gb": 1.032297214,
+          "seconds": 117.544
+        },
+        "3c4d9c-100bb-237ed02ec507e97b": {
+          "exploitability_pct": 0.09640156477689743,
+          "iterations": 280,
+          "memory_gb": 1.032297214,
+          "seconds": 85.4
+        },
+        "3c4d9c-100bb-461e1da6795eee00": {
+          "exploitability_pct": 0.0944238156080246,
+          "iterations": 456,
+          "memory_gb": 1.032297214,
+          "seconds": 139.128
+        },
+        "3c4d9c-100bb-69338b2ea63bb973": {
+          "exploitability_pct": 0.0963360145688057,
+          "iterations": 328,
+          "memory_gb": 1.032297214,
+          "seconds": 101.166
+        },
+        "3c4d9c-100bb-72eb4f092d39f804": {
+          "exploitability_pct": 0.09568578749895096,
+          "iterations": 344,
+          "memory_gb": 1.032297214,
+          "seconds": 106.765
+        },
+        "3c4d9c-100bb-763ef6a45da56fbd": {
+          "exploitability_pct": 0.09981953352689743,
+          "iterations": 288,
+          "memory_gb": 1.032297214,
+          "seconds": 90.713
+        },
+        "3c4d9c-100bb-8462d11820057486": {
+          "exploitability_pct": 0.09886620193719864,
+          "iterations": 240,
+          "memory_gb": 1.032297214,
+          "seconds": 77.539
+        },
+        "3c4d9c-100bb-c1872118e9b3781c": {
+          "exploitability_pct": 0.09573710709810257,
+          "iterations": 344,
+          "memory_gb": 1.032297214,
+          "seconds": 105.602
+        }
+      },
+      "spot": "SRP-08"
+    }
+  ],
+  "target_pct": 0.10000000149011612,
+  "tremble_on": "live"
+}
